@@ -57,7 +57,18 @@ for (const filter of document.querySelectorAll('[data-category-filter]')) {
   });
 }
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const contactMotionToggle = document.querySelector('.contact-motion-toggle');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+if (contactMotionToggle) {
+  contactMotionToggle.hidden = false;
+  contactMotionToggle.addEventListener('click', () => {
+    const paused = contactMotionToggle.getAttribute('aria-pressed') === 'true';
+    contactMotionToggle.setAttribute('aria-pressed', String(!paused));
+  });
+}
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.isIntersecting) {

@@ -3,16 +3,16 @@
   <section class="wrap page-hero gradient-hero case-studies-hero" aria-labelledby="case-studies-title">
     <div class="gradient-hero-copy">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">Case Studies</span></nav>
-      <h1 id="case-studies-title">Real growth, <em>backed by profit.</em></h1>
-      <p class="hero-summary">How Amazon brands scale revenue, lower TACoS, and protect margins with a dedicated BrandTaker pod.</p>
-      <a class="button button-accent" href="/contact">Book a Strategy Call <span aria-hidden="true">↗</span></a>
-      <p class="results-note">These six scenarios use fictional brands and modeled outcomes.</p>
+      <h1 id="case-studies-title">Amazon growth, <em>modeled around profit.</em></h1>
+      <p class="hero-summary">Six examples of how a BrandTaker pod would approach revenue growth, lower TACoS, and healthier margins.</p>
+      <a class="button button-accent" href="/contact">Book a Strategy Call <span class="link-arrow" aria-hidden="true">↗</span></a>
     </div>
     <%- include('partials/hero-art', { image: 'hero-cases' }) %>
   </section>
 
   <section class="wrap case-overview" aria-labelledby="case-overview-title">
-    <h2 id="case-overview-title">Results across six modeled accounts</h2>
+    <h2 id="case-overview-title">Illustrative figures from six scenarios</h2>
+    <p class="modeled-disclosure">These figures use fictional accounts and modeled outcomes.</p>
     <dl class="case-overview-metrics reveal">
       <% caseTotals.forEach((metric) => { %><div><dt><%= metric.label %></dt><dd><%= metric.value %></dd></div><% }); %>
     </dl>
@@ -22,7 +22,7 @@
   <section class="wrap section-space" aria-labelledby="case-grid-title" data-category-filter="studies">
     <div class="section-heading reveal">
       <h2 id="case-grid-title">Six paths to <em>Amazon growth.</em></h2>
-      <p>Explore the account problem, the work we’d prioritize, and the metrics we’d use to judge the outcome.</p>
+      <p>Each fictional account shows a challenge, the work we’d prioritize, and the metrics we’d use to judge progress.</p>
     </div>
     <div class="category-filter-bar" data-filter-controls hidden>
       <div class="category-buttons" role="group" aria-label="Filter case studies">
@@ -45,7 +45,7 @@
               <% study.metrics.forEach((metric) => { %><div><dt><%= metric.label %></dt><dd><strong><%= metric.value %></strong><span><%= metric.detail %></span></dd></div><% }); %>
             </dl>
             <details class="case-study-detail">
-              <summary>Read the case breakdown<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <summary>Read the scenario<span class="faq-toggle" aria-hidden="true"></span></summary>
               <dl>
                 <div><dt>Challenge</dt><dd><%= study.challenge %></dd></div>
                 <div><dt>Strategy</dt><dd><%= study.strategy %></dd></div>
@@ -103,10 +103,10 @@
   <section class="wrap section-space" aria-labelledby="case-cta-title">
     <div class="cta-panel strategy-cta reveal">
       <div>
-        <h2 id="case-cta-title">Want results like these <em>for your brand?</em></h2>
+        <h2 id="case-cta-title">Where could your <em>brand grow?</em></h2>
         <p>Share your Amazon account goals and we'll map out your biggest profit opportunities.</p>
       </div>
-      <a class="button button-dark" href="/contact">Book a free strategy call <span aria-hidden="true">↗</span></a>
+      <a class="button button-dark" href="/contact">Book a free strategy call <span class="link-arrow" aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>

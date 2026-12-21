@@ -5,6 +5,7 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">Insights</span></nav>
       <h1 id="insights-title">Playbooks for <em>profitable Amazon growth.</em></h1>
       <p class="hero-summary">Tactical guides, PPC breakdowns, creative tear-downs, and operational insights straight from our dedicated account pods.</p>
+      <a class="button button-accent" href="#featured-insight-title">Read the featured guide <span class="link-arrow" aria-hidden="true">↓</span></a>
     </div>
     <%- include('partials/hero-art', { image: 'hero-insights' }) %>
   </section>
@@ -14,16 +15,16 @@
       <div class="project-image"><img src="/images/insights-roas.webp" alt="" width="1536" height="1024" loading="lazy"></div>
       <div class="insight-spotlight-copy">
         <p class="insight-category">Featured Guide <span aria-hidden="true">·</span> <%= insightCategories[featured.category].name %></p>
-        <h2 id="featured-insight-title"><%= featured.title %></h2>
+        <h2 id="featured-insight-title" tabindex="-1"><%= featured.title %></h2>
         <p><%= featured.excerpt %></p>
         <p class="insight-meta"><span><%= featured.author %></span><span aria-hidden="true">·</span><time datetime="<%= featured.date %>"><%= featured.dateLabel %></time><span aria-hidden="true">·</span><span><%= featured.readTime %> min read</span></p>
-        <a class="button button-dark" href="/insights/<%= featured.slug %>">Read Article <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" href="/insights/<%= featured.slug %>">Read Article <span class="link-arrow" aria-hidden="true">↗</span></a>
       </div>
     </article>
   </section>
 
   <section class="wrap section-space" aria-labelledby="guides-title" data-category-filter="guides">
-    <div class="section-heading reveal"><h2 id="guides-title">Explore the <em>guides.</em></h2><p>Find a starting point for your next campaign, listing update, inventory review, or product launch.</p></div>
+    <div class="section-heading reveal"><h2 id="guides-title" tabindex="-1">Explore the <em>guides.</em></h2><p>Find a starting point for your next campaign, listing update, inventory review, or product launch.</p></div>
     <div class="category-filter-bar" data-filter-controls hidden>
       <div class="category-buttons" role="group" aria-label="Filter guides">
         <button type="button" data-category="all" aria-pressed="true" aria-controls="insight-grid">All</button>
@@ -41,17 +42,24 @@
   <section class="wrap section-space" id="newsletter" aria-labelledby="newsletter-title" tabindex="-1">
     <div class="newsletter-panel reveal">
       <div>
-        <h2 id="newsletter-title">Get one tactical Amazon <em>insight every week.</em></h2>
-        <p>No fluff, no recycled tips—just what is working right now in real accounts.</p>
+        <% if (canSubscribe) { %>
+          <h2 id="newsletter-title">Get one tactical Amazon <em>insight every week.</em></h2>
+          <p>Guides on Amazon PPC, listings, and operations from the BrandTaker team.</p>
+        <% } else { %>
+          <h2 id="newsletter-title">The BrandTaker <em>newsletter.</em></h2>
+          <p>Signups will open once the email list is ready. You can read the current guides here.</p>
+        <% } %>
       </div>
       <% if (subscribed) { %>
         <p class="newsletter-success" id="newsletter-status" role="status" tabindex="-1">You’re on the signup list. Thanks for subscribing.</p>
+      <% } else if (!canSubscribe) { %>
+        <div><a class="button button-accent" href="#guides-title">Browse the guides <span aria-hidden="true">↑</span></a></div>
       <% } else { %>
         <form action="/insights/subscribe#newsletter" method="post">
           <label for="newsletter-email">Email address</label>
           <div class="newsletter-fields">
             <input id="newsletter-email" name="email" type="email" autocomplete="email" maxlength="254" required value="<%= email %>" <%- invalidEmail ? 'aria-invalid="true" aria-describedby="newsletter-error"' : '' %>>
-            <button type="submit" class="button button-accent">Subscribe <span aria-hidden="true">↗</span></button>
+            <button type="submit" class="button button-accent">Subscribe <span class="link-arrow" aria-hidden="true">↗</span></button>
           </div>
           <% if (error) { %><p id="newsletter-error" class="newsletter-error" role="alert"><%= error %></p><% } %>
         </form>
@@ -62,7 +70,7 @@
   <section class="wrap section-space" aria-labelledby="insights-cta-title">
     <div class="cta-panel strategy-cta reveal">
       <div><h2 id="insights-cta-title">Rather have our team <em>execute this for you?</em></h2><p>Book a free call and we'll review your account against these exact playbooks.</p></div>
-      <a class="button button-dark" href="/contact">Book a free strategy call <span aria-hidden="true">↗</span></a>
+      <a class="button button-dark" href="/contact">Book a free strategy call <span class="link-arrow" aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>

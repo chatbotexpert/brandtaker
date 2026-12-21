@@ -4,7 +4,7 @@ A digital commerce agency site built with Node.js, Express, EJS, CSS, and vanill
 
 ## Run locally
 
-Install Node.js 20 or later, then run these commands from this folder.
+Install Node.js 22 or later, then run these commands from this folder.
 
 ```sh
 npm ci
@@ -27,7 +27,7 @@ data/inquiries/ Created when the first inquiry is saved
 
 ## Contact form
 
-The `POST /contact` route validates submissions on the server and saves each accepted inquiry as a separate JSON file under `data/inquiries/` by default. Test it by submitting the contact form and opening the new file. The form stores submissions locally for review. Set `CONTACT_DATA_DIR` to a private, persistent directory when running on a host with an ephemeral filesystem. Set `PORT` to change the default port of `3000`.
+The `POST /contact` route validates submissions and stores each accepted inquiry as a private JSON record. Local runs write to `data/inquiries/` unless `CONTACT_DATA_DIR` is set. Set `PORT` to change the default port of `3000`.
 
 The Home page labels its featured scenarios and metrics as illustrative. Add approved case studies and client quotes in `content.js`. The client experience section displays BrandTaker’s service commitments until testimonial entries are available. Each testimonial uses a `quote`, `name`, and `context`.
 
@@ -35,4 +35,10 @@ The Case Studies page uses separate modeled scenarios in `case-studies.js`. Summ
 
 ## Newsletter signups
 
-`POST /insights/subscribe` validates email addresses and stores one private JSON record per normalized address under `data/newsletter/`. Set `NEWSLETTER_DATA_DIR` to a private directory on a persistent volume when needed. The form collects signups for use with a mailing provider. Email delivery is separate from the website.
+`POST /insights/subscribe` validates and deduplicates email addresses. Local runs write to `data/newsletter/` unless `NEWSLETTER_DATA_DIR` is set. Email delivery is separate from the website.
+
+## Vercel form storage
+
+In the Vercel project’s Storage tab, create or connect a **Private Blob** store to the Production environment and deploy again. The connection supplies `BLOB_STORE_ID` for Vercel authentication. The app can also use `BLOB_READ_WRITE_TOKEN` when set. The store receives JSON records under `inquiries/` and `newsletter/`.
+
+Before the store is connected, the Contact page directs visitors to email and newsletter signup is paused. After connecting the store, submit test entries and check the private store for both records. [Vercel private Blob setup](https://vercel.com/docs/vercel-blob/private-storage)

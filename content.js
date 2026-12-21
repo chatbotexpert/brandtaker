@@ -1,42 +1,54 @@
 const services = [
   {
     slug: 'marketplace-management', icon: 'grid', color: 'lilac',
-    title: 'Full Account Management',
+    title: 'Full Account Management', shortTitle: 'Account Management',
+    imageAlt: 'Hands arranging coral and yellow retail boxes against a cobalt blue backdrop', imageCaption: 'One team for the day-to-day account',
+    related: ['catalog-operations', 'growth-strategy'],
     summary: 'A dedicated team runs your day-to-day Amazon account and reports progress against your profit target.',
     detail: 'We manage Seller Central and Vendor Central workflows, handle support cases, and monitor account health. Your dedicated team sends a weekly report covering performance, open issues, and upcoming priorities.',
     deliverables: ['Seller & Vendor Central', 'Cases & compliance handling', 'Weekly performance reports', 'Dedicated account pod']
   },
   {
     slug: 'paid-media', icon: 'target', color: 'peach',
-    title: 'Advertising & PPC',
+    title: 'Advertising & PPC', shortTitle: 'PPC',
+    imageAlt: 'Coral and graphite camera lenses in an amber spotlight', imageCaption: 'Campaign spend with a clear purpose',
+    related: ['listing-optimization', 'growth-strategy'],
     summary: 'Manage campaigns around product margins, search intent, and a shared profit goal.',
     detail: 'We separate campaigns that build search visibility from campaigns that maintain sales efficiency. We use Amazon Marketing Cloud (AMC) where eligible and adjust bids, targeting, and budgets as performance data comes in.',
     deliverables: ['Sponsored Products / Brands / Display', 'AMC audiences & retargeting', 'Ranking vs. maintenance campaigns', 'Bid & budget optimization']
   },
   {
     slug: 'listing-optimization', icon: 'search', color: 'lime',
-    title: 'Listing Optimization',
+    title: 'Listing Optimization', shortTitle: 'Listings',
+    imageAlt: 'Ivory serum bottles on green display blocks', imageCaption: 'Product pages that help shoppers decide',
+    related: ['creative-storefronts', 'paid-media'],
     summary: 'Improve Amazon search visibility and give shoppers the details they need to buy.',
     detail: 'Search data and shopper questions guide product titles, bullets, descriptions, and A+ content. We adapt copy for each marketplace and use available conversion data to prioritize updates.',
     deliverables: ['Keyword & SEO research', 'Copywriting & localization', 'A+ / Premium A+ content', 'Conversion improvements']
   },
   {
     slug: 'creative-storefronts', icon: 'spark', color: 'peach',
-    title: 'Creative & Brand Store',
+    title: 'Creative & Brand Store', shortTitle: 'Creative & Brand Store',
+    imageAlt: 'A red perfume bottle with raspberry and violet packaging', imageCaption: 'A consistent look from listing to storefront',
+    related: ['listing-optimization', 'growth-strategy'],
     summary: 'Create Amazon imagery, video, and Brand Stores, plus posts for your off-Amazon social channels.',
     detail: 'We produce listing imagery, infographics, A+ modules, and videos that help shoppers compare products. We design Amazon Brand Stores to make your catalog easy to navigate and create posts for your off-Amazon social channels.',
     deliverables: ['Main & secondary images', 'Infographics & A+ design', 'Brand Store design', 'Video & posts']
   },
   {
     slug: 'catalog-operations', icon: 'layers', color: 'lime',
-    title: 'Catalog & Operations',
+    title: 'Catalog & Operations', shortTitle: 'Catalog & Operations',
+    imageAlt: 'Organized shipping boxes and an inventory scanner on deep teal shelves', imageCaption: 'Better catalog data and stock visibility',
+    related: ['marketplace-management', 'growth-strategy'],
     summary: 'Keep catalog data accurate and manage stock levels, replenishment, and storage costs.',
     detail: 'We fix catalog and variation issues, plan Fulfillment by Amazon (FBA) replenishment, and flag products at risk of stockouts or accumulating storage fees. We also identify slow-moving inventory and prioritize ways to clear it.',
     deliverables: ['Flat files & variations', 'FBA replenishment', 'Inventory health & storage fees', 'Slow-mover clean-up']
   },
   {
     slug: 'growth-strategy', icon: 'trend', color: 'lilac',
-    title: 'Strategy & Expansion',
+    title: 'Strategy & Expansion', shortTitle: 'Strategy',
+    imageAlt: 'A cobalt glass globe with a lime-green ring', imageCaption: 'A roadmap for where to grow next',
+    related: ['marketplace-management', 'paid-media'],
     summary: 'Plan launches, pricing tests, and marketplace expansion around demand and margins.',
     detail: 'We compare opportunities against demand, unit economics, and operational capacity. Your quarterly roadmap sets out what to launch, what to test, and how to measure each decision.',
     deliverables: ['Product launches', 'Price testing', 'New marketplaces', 'Quarterly growth roadmap']

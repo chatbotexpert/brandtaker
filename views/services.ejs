@@ -8,8 +8,8 @@
       <h1 id="page-title">One team for your <em>whole Amazon account.</em></h1>
       <p class="hero-summary">Ads, listings, creative, catalog, and operations—fully managed and accountable to a profit target you agreed to.</p>
       <div class="actions">
-        <a class="button button-accent" href="/contact">Book a Strategy Call <span aria-hidden="true">↗</span></a>
-        <a class="button button-outline" href="/case-studies" aria-describedby="results-note">See the results <span aria-hidden="true">↗</span></a>
+        <a class="button button-accent" href="/contact">Book a Strategy Call <span class="link-arrow" aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="/case-studies" aria-describedby="results-note">See the results <span class="link-arrow" aria-hidden="true">↗</span></a>
       </div>
       <p id="results-note" class="results-note">Explore illustrative growth examples.</p>
     </div>
@@ -20,23 +20,7 @@
       <h2 id="services-title">Core Amazon <em>services.</em></h2>
       <p>Cover the entire account with one team or bring in a specialist for the area that needs work first.</p>
     </div>
-    <div class="services-offerings">
-      <% services.forEach((service, index) => { %>
-        <article class="service-offering reveal" aria-labelledby="<%= service.slug %>-title">
-          <div class="offering-header">
-            <span class="service-icon <%= service.color %>" aria-hidden="true"><%- include('partials/service-icon', { icon: service.icon }) %></span>
-            <span class="offering-number" aria-hidden="true"><%= String(index + 1).padStart(2, '0') %></span>
-          </div>
-          <h3 id="<%= service.slug %>-title"><%= service.title %></h3>
-          <p class="offering-summary"><%= service.summary %></p>
-          <p class="offering-detail"><%= service.detail %></p>
-          <ul class="offering-deliverables <%= service.color %>">
-            <% service.deliverables.forEach((item) => { %><li><%= item %></li><% }); %>
-          </ul>
-          <a class="offering-link" href="/services/<%= service.slug %>" aria-label="Explore <%= service.title %>">Explore service <span aria-hidden="true">↗</span></a>
-        </article>
-      <% }); %>
-    </div>
+    <%- include('partials/service-showcase', { services, detailed: true }) %>
   </section>
   <section class="work-section section-space" aria-labelledby="engagement-title">
     <div class="wrap">
@@ -67,7 +51,7 @@
         <h2 id="cta-title">Not sure what <em>you need?</em></h2>
         <p>Tell us where the account is today. We'll show you where the growth is, and which of these gets you there fastest.</p>
       </div>
-      <a class="button button-dark" href="/contact">Book a free strategy call <span aria-hidden="true">↗</span></a>
+      <a class="button button-dark" href="/contact">Book a free strategy call <span class="link-arrow" aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>

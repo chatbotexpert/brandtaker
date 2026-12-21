@@ -1,17 +1,14 @@
 const { Router } = require('express');
-const { link, mkdir, rename, unlink, writeFile } = require('node:fs/promises');
 const { createHash, randomUUID } = require('node:crypto');
-const path = require('node:path');
 const {
   services, engagements, amazonFaqs, projects, processSteps, roadmap, weeklyReport, podRoles, processFaqs,
   aboutValues, leadershipRoles, agencyComparison, contactSteps, contactFaqs, homeFaqs, testimonials
 } = require('../content');
 const { caseCategories, caseStudies, caseTotals, spotlight, spotlightRows } = require('../case-studies');
 const { articles, categories: insightCategories } = require('../insights');
+const { saveSubmission, submissionsAvailable } = require('../submission-store');
 
 const router = Router();
-const inbox = process.env.CONTACT_DATA_DIR || path.join(__dirname, '..', 'data', 'inquiries');
-const newsletterDir = process.env.NEWSLETTER_DATA_DIR || path.join(__dirname, '..', 'data', 'newsletter');
 const limits = { name: 100, email: 254, company: 300, service: 80, message: 3000 };
 
 router.get('/', (req, res) => {
@@ -45,7 +42,11 @@ router.get('/about', (req, res) => {
 
 function renderInsights(res, { subscribed = false, email = '', error = '', status = 200 } = {}) {
   const [featured, ...guides] = articles;
-  return res.status(status).render('insights', { title: 'Amazon Growth Insights', page: 'insights', featured, guides, insightCategories, subscribed, email, error, invalidEmail: status === 422 });
+  const canSubscribe = submissionsAvailable();
+  return res.status(status).render('insights', {
+    title: 'Amazon Growth Insights', page: 'insights', featured, guides, insightCategories,
+    subscribed: canSubscribe && subscribed, canSubscribe, email, error, invalidEmail: status === 422
+  });
 }
 
 router.get('/insights', (req, res) => {
@@ -63,6 +64,8 @@ router.get('/insights/:slug', (req, res, next) => {
 });
 
 router.post('/insights/subscribe', async (req, res) => {
+  if (!submissionsAvailable()) return renderInsights(res, { status: 503 });
+
   const email = typeof req.body?.email === 'string' ? req.body.email.trim() : '';
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return renderInsights(res, { status: 422, email: email.slice(0, 254), error: 'Enter a valid email address.' });
@@ -70,28 +73,21 @@ router.post('/insights/subscribe', async (req, res) => {
 
   const normalized = email.toLowerCase();
   const id = createHash('sha256').update(normalized).digest('hex');
-  const draft = path.join(newsletterDir, `${randomUUID()}.tmp`);
   try {
-    await mkdir(newsletterDir, { recursive: true, mode: 0o700 });
-    await writeFile(draft, JSON.stringify({ email: normalized, subscribedAt: new Date().toISOString() }, null, 2), { flag: 'wx', mode: 0o600 });
-    await link(draft, path.join(newsletterDir, `${id}.json`)).catch((error) => {
-      if (error.code !== 'EEXIST') throw error;
-    });
+    await saveSubmission('newsletter', id, { email: normalized, subscribedAt: new Date().toISOString() });
   } catch (error) {
-    console.error('Newsletter signup could not be saved:', error.code || error.message);
-    return renderInsights(res, { status: 500, email, error: 'We couldn’t save your signup. Please try again.' });
-  } finally {
-    await unlink(draft).catch((error) => {
-      if (error.code !== 'ENOENT') console.error('Newsletter temporary file could not be removed:', error.code || error.message);
-    });
+    console.error('Newsletter signup could not be saved:', error.code || error.name);
+    return renderInsights(res, { status: 503, email, error: 'We couldn’t save your signup. Please try again.' });
   }
 
   return res.redirect(303, '/insights?subscribed=1#newsletter-status');
 });
 
 function renderContact(res, { fields = {}, errors = {}, sent = false, status = 200 } = {}) {
+  const canSendInquiry = submissionsAvailable();
   return res.set('Cache-Control', 'no-store').status(status).render('contact', {
-    title: 'Contact', page: 'contact', services, contactSteps, contactFaqs, fields, errors, sent
+    title: 'Contact', page: 'contact', services, contactSteps, contactFaqs, fields, errors,
+    sent: canSendInquiry && sent, canSendInquiry
   });
 }
 
@@ -101,6 +97,8 @@ router.get('/contact', (req, res) => {
 });
 
 router.post('/contact', async (req, res) => {
+  if (!submissionsAvailable()) return renderContact(res, { status: 503 });
+
   const body = req.body || {};
   if (body.websiteConfirm) return res.redirect(303, '/contact?sent=1#contact-success');
 
@@ -120,22 +118,16 @@ router.post('/contact', async (req, res) => {
   if (Object.keys(errors).length) return renderContact(res, { fields, errors, status: 422 });
 
   const id = randomUUID();
-  const draft = path.join(inbox, `${id}.tmp`);
   try {
-    await mkdir(inbox, { recursive: true, mode: 0o700 });
-    await writeFile(draft, JSON.stringify({
+    await saveSubmission('inquiries', id, {
       id,
       receivedAt: new Date().toISOString(),
       ...fields,
       service: service?.title || ''
-    }, null, 2), { flag: 'wx', mode: 0o600 });
-    await rename(draft, path.join(inbox, `${id}.json`));
-  } catch (error) {
-    await unlink(draft).catch((cleanupError) => {
-      if (cleanupError.code !== 'ENOENT') console.error('Contact temporary file could not be removed:', cleanupError.code || cleanupError.message);
     });
-    console.error('Contact submission could not be saved:', error.code || error.message);
-    return renderContact(res, { fields, errors: { form: 'We could not save your message. Please try again.' }, status: 500 });
+  } catch (error) {
+    console.error('Contact submission could not be saved:', error.code || error.name);
+    return renderContact(res, { fields, errors: { form: 'We couldn’t save your inquiry. Try again or email hello@brandtaker.com.' }, status: 503 });
   }
 
   return res.redirect(303, '/contact?sent=1#contact-success');

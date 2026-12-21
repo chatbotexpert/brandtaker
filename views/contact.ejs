@@ -1,25 +1,49 @@
 <%- include('partials/head') %>
 <main id="main" class="contact-page" tabindex="-1">
-  <section class="wrap section-space contact-layout" aria-labelledby="contact-title">
+  <section class="wrap contact-hero" aria-labelledby="contact-title">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+    <button class="contact-motion-toggle" type="button" aria-label="Pause portrait animation" aria-pressed="false" hidden>
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path class="contact-motion-pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/>
+        <path class="contact-motion-play" d="M6 4v12l10-6z"/>
+      </svg>
+    </button>
+    <div class="contact-portraits" aria-hidden="true">
+      <% for (let index = 0; index < 18; index++) { %>
+        <span class="contact-portrait" style="--portrait-index: <%= index %>"><img src="/images/contact-portrait-<%= index % 6 + 1 %>.webp" alt="" width="256" height="256" decoding="async"></span>
+      <% } %>
+    </div>
+    <div class="contact-hero-copy">
+      <h1 id="contact-title">Let’s talk <em>growth.</em></h1>
+      <p>Tell us what you sell, where you’re selling it, and what you’d like to improve. We’ll respond within one business day.</p>
+      <a class="button button-accent" href="#contact-form"><%= canSendInquiry ? 'Start an inquiry' : 'Get in touch' %> <span class="link-arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="wrap section-space contact-layout" aria-labelledby="contact-details-title">
     <div class="contact-intro">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
-      <h1 id="contact-title">Let's talk <em>growth.</em></h1>
-      <p class="hero-summary">Tell us what you sell, where you're selling it, and what you'd like to improve. We'll respond within 1 business day.</p>
+      <h2 id="contact-details-title">Get in <em>touch.</em></h2>
       <dl class="contact-details">
-        <div><dt>Email</dt><dd><a href="mailto:hello@brandtaker.com">hello@brandtaker.com <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hello@brandtaker.com">hello@brandtaker.com <span class="link-arrow" aria-hidden="true">↗</span></a></dd></div>
         <div><dt>Response time</dt><dd>Within 24 hours on business days</dd></div>
         <div><dt>Availability</dt><dd>Global Amazon Marketplaces — US, UK, EU, UAE, CA</dd></div>
       </dl>
       <p class="contact-trust">No hard pitch—just an honest audit of your biggest profit opportunities.</p>
     </div>
 
-    <div id="contact-form" class="form-panel contact-panel<%= sent ? ' contact-panel-sent' : '' %>" tabindex="-1">
+    <div id="contact-form" class="form-panel contact-panel<%= sent || !canSendInquiry ? ' contact-panel-sent' : '' %>" tabindex="-1">
       <% if (sent) { %>
         <div id="contact-success" class="form-success" role="status" tabindex="-1">
           <span class="contact-success-mark" aria-hidden="true">✓</span>
           <h2>Message received</h2>
           <p>Thanks for reaching out. We’ll review your inquiry and reply to the work email you provided within one business day.</p>
-          <a class="button button-dark" href="/process">Explore our process <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="/process">Explore our process <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      <% } else if (!canSendInquiry) { %>
+        <div class="form-success">
+          <h2>Request a strategy call by email</h2>
+          <p>Send us your storefront link, the marketplaces you sell in, and what you’d like to improve.</p>
+          <a class="button button-accent" href="mailto:hello@brandtaker.com?subject=Amazon%20strategy%20call">Email BrandTaker <span class="link-arrow" aria-hidden="true">↗</span></a>
         </div>
       <% } else { %>
         <form action="/contact#contact-form" method="post" aria-labelledby="contact-form-title">
@@ -57,7 +81,7 @@
             </div>
           </div>
           <div hidden><label>Leave this field empty<input name="websiteConfirm" tabindex="-1" autocomplete="off"></label></div>
-          <button type="submit" class="button button-accent">Send inquiry <span aria-hidden="true">↗</span></button>
+          <button type="submit" class="button button-accent">Send inquiry <span class="link-arrow" aria-hidden="true">↗</span></button>
         </form>
       <% } %>
     </div>

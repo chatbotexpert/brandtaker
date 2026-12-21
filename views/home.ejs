@@ -5,8 +5,8 @@
       <h1 id="hero-title">Grow on Amazon.<br><em>Protect profit.</em></h1>
       <p class="hero-summary">One dedicated team runs your ads, listings, creative, catalog, and operations. We agree on a profit target and show you what’s moving it every week.</p>
       <div class="actions">
-        <a class="button button-accent" href="/contact">Request a free strategy call <span aria-hidden="true">↗</span></a>
-        <a class="button button-outline" href="#work">See growth examples <span aria-hidden="true">↓</span></a>
+        <a class="button button-accent" href="/contact">Request a free strategy call <span class="link-arrow" aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="#work">See growth examples <span class="link-arrow" aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="home-hero-media">
@@ -32,8 +32,8 @@
       <h2 id="services-title">Your whole account.<br><em>One team.</em></h2>
       <p>We coordinate PPC, SEO, product listings, creative, and inventory so decisions in one part of your account support the rest.</p>
     </div>
-    <%- include('partials/service-grid', { services, showDeliverables: true }) %>
-    <a class="button button-outline section-link" href="/services">Explore Amazon services <span aria-hidden="true">↗</span></a>
+    <%- include('partials/service-showcase', { services, detailed: false }) %>
+    <a class="button button-outline section-link" href="/services">Explore Amazon services <span class="link-arrow" aria-hidden="true">↗</span></a>
   </section>
 
   <section class="work-section section-space" id="work" aria-labelledby="work-title" tabindex="-1">
@@ -81,10 +81,10 @@
           <div><dt>Catalog &amp; inventory</dt><dd>Listing issues, account cases, stock cover, and replenishment risks.</dd></div>
           <div><dt>Next week’s priorities</dt><dd>Actions, owners, and the decisions we need from your team.</dd></div>
         </dl>
-        <a class="button button-accent" href="/contact">Discuss your account <span aria-hidden="true">↗</span></a>
+        <a class="button button-accent" href="/contact">Discuss your account <span class="link-arrow" aria-hidden="true">↗</span></a>
       </aside>
     </div>
-    <a class="button button-outline section-link" href="/process">Explore our process <span aria-hidden="true">↗</span></a>
+    <a class="button button-outline section-link" href="/process">Explore our process <span class="link-arrow" aria-hidden="true">↗</span></a>
   </section>
 
   <section class="wrap section-space testimonial-section" aria-labelledby="testimonials-title">
@@ -114,7 +114,7 @@
   <section class="wrap section-space home-faq" id="faq" aria-labelledby="home-faq-title">
     <div class="reveal">
       <h2 id="home-faq-title">Common <em>questions.</em></h2>
-      <a class="button button-outline section-link" href="/services#faq-title">More Amazon FAQs <span aria-hidden="true">↗</span></a>
+      <a class="button button-outline section-link" href="/services#faq-title">More Amazon FAQs <span class="link-arrow" aria-hidden="true">↗</span></a>
     </div>
     <%- include('partials/faq-list', { questions: homeFaqs, group: 'home-amazon-faq' }) %>
   </section>
@@ -125,7 +125,7 @@
         <h2 id="cta-title">Find your next <em>growth opportunity.</em></h2>
         <p>On a free strategy call, we’ll discuss your goals and identify where to look first for wasted ad spend, listing gaps, or catalog and inventory issues.</p>
       </div>
-      <a class="button button-dark" href="/contact">Request a free strategy call <span aria-hidden="true">↗</span></a>
+      <a class="button button-dark" href="/contact">Request a free strategy call <span class="link-arrow" aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>
