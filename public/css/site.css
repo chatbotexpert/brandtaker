@@ -327,20 +327,21 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
 .category-buttons button:hover { background: var(--white); color: var(--ink); }
 .category-buttons button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
 .filter-count, .case-study-niche { color: var(--muted); font-size: 13px; }
-.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 17px; }
-.case-study-card { min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+.case-study-card { display: flex; flex-direction: column; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
 .case-study-card .project-image { border-radius: calc(var(--radius) - 8px); background: var(--lilac); }
 @media (hover: hover) {
   .case-study-card:hover img { transform: scale(1.04); }
 }
-.case-study-copy { padding: clamp(12px, 1.45vw, 21px); }
-.case-study-category { display: inline-block; margin-bottom: 9px; padding: 5px 8px; border-radius: 7px; font-size: 12px; font-weight: 800; }
+.case-study-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(12px, 1.45vw, 21px); }
+.case-study-category { align-self: flex-start; margin-bottom: 9px; padding: 5px 8px; border-radius: 7px; font-size: 12px; font-weight: 800; }
 .case-study-category.management { background: var(--lilac); }
 .case-study-category.advertising { background: var(--peach); }
 .case-study-category.creative { background: var(--lime); }
 .case-study-copy h3, .case-spotlight-copy h3 { margin-block: 7px 13px; font-size: clamp(23px, 2.6vw, 39px); font-weight: 800; letter-spacing: -.06em; line-height: 1.13; }
 .case-study-copy h3 { font-size: clamp(23px, 2.1vw, 31px); }
-.case-study-detail { margin-top: 16px; border-top: 1px solid var(--line); }
+.case-study-copy .case-metrics { margin-bottom: 16px; }
+.case-study-detail { margin-top: auto; border-top: 1px solid var(--line); }
 .case-study-detail summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 47px; font-size: 14px; font-weight: 800; cursor: pointer; list-style: none; }
 .case-study-detail summary::-webkit-details-marker { display: none; }
 .case-study-detail dl { padding-bottom: 6px; }
