@@ -65,20 +65,22 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .header-cta { justify-self: end; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 17px; min-height: 52px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: background .22s, color .22s, border-color .22s; }
-.link-arrow { --arrow-size: 25px; display: inline-grid; flex: none; width: var(--arrow-size); height: var(--arrow-size); place-items: center; vertical-align: middle; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 14px; font-weight: 800; line-height: 1; text-decoration: none; -webkit-text-stroke: .35px currentColor; transition: transform .34s ease-in-out; }
+.link-arrow { --arrow-size: 26px; display: inline-grid; flex: none; width: var(--arrow-size); height: var(--arrow-size); place-items: center; vertical-align: middle; border-radius: 50%; background: var(--peach); color: var(--ink); transition: background-color .25s ease, transform .34s ease-in-out; }
+.link-arrow svg { display: block; width: 49%; height: 49%; }
+.link-arrow[data-direction="down"] svg { transform: rotate(90deg); }
+.link-arrow[data-direction="left"] svg { transform: rotate(180deg); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(a, button):hover .link-arrow { transform: translate(2px, -1px) rotate(-6deg); }
+  :is(a, button):hover .link-arrow { transform: translateX(2px); }
   .header-cta:hover { transform: translateY(-3px); }
 }
 .button:has(.link-arrow) { padding-inline-end: 5px; gap: 12px; }
-.button .link-arrow { --arrow-size: 38px; font-size: 17px; }
+.button .link-arrow { --arrow-size: 38px; background: var(--accent); }
 .button-accent .link-arrow { background: var(--ink); color: var(--white); }
 .button-dark { background: var(--ink); color: var(--white); }
 .button-dark:hover { background: #3b322f; }
 .header-cta { min-height: 44px; border-radius: 10px; gap: 10px; padding-inline: 16px; transition: background .22s, color .22s, border-color .22s, transform .34s ease-in-out; }
 .header-cta:has(.link-arrow) { gap: 9px; }
 .header-cta .link-arrow { --arrow-size: 32px; background: #fff; color: var(--ink); }
-.header-cta .link-arrow svg { width: 16px; height: 16px; }
 .button-accent { background: var(--accent); color: var(--ink); }
 .button-accent:hover { background: #ff815f; }
 .button-outline { border-color: #cfcac0; background: transparent; }
@@ -192,15 +194,15 @@ h1 em, h2 em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400;
 .service-feature h3 { max-width: 14ch; font-size: clamp(36px, 4.7vw, 66px); font-weight: 800; letter-spacing: -.075em; line-height: 1.02; text-wrap: balance; }
 .service-feature-intro > p { max-width: 49ch; color: var(--muted); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.62; }
 .service-feature-link { display: block; border-radius: var(--radius); }
-.service-feature-image { overflow: hidden; aspect-ratio: 2.4; border-radius: var(--radius); }
+.service-feature-image { position: relative; overflow: hidden; aspect-ratio: 2.4; border-radius: var(--radius); }
+.service-feature-image .link-arrow { --arrow-size: clamp(40px, 4.5vw, 58px); position: absolute; z-index: 1; top: clamp(12px, 1.7vw, 22px); right: clamp(12px, 1.7vw, 22px); background: #fff; box-shadow: 0 3px 14px rgb(0 0 0 / .16); }
+.service-feature-link:is(:hover, :focus-visible) .link-arrow { background: var(--accent); }
 .service-showcase-detailed .service-feature-image { aspect-ratio: 2.35; }
 .service-feature-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .service-feature-link:is(:hover, :focus-visible) img { transform: scale(1.035); }
 }
-.service-feature-link figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; padding-block: 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.service-feature-link figcaption > :last-child { flex-shrink: 0; color: var(--ink); font-weight: 800; }
-.service-feature-link:hover figcaption > :last-child { color: #b93620; }
+.service-feature-link figcaption { padding-block: 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .service-feature-footer { display: grid; grid-template-columns: 1fr; gap: 20px 38px; margin-top: clamp(10px, 2.3vw, 27px); }
 .service-showcase-detailed .service-feature-footer { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
 .service-feature-footer h4 { margin: 0 0 9px; font-size: 14px; font-weight: 800; }
@@ -552,7 +554,6 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
   .services-faq, .amazon-engagements { grid-template-columns: 1fr; }
   .service-feature-intro, .service-showcase-detailed .service-feature-footer { grid-template-columns: 1fr; }
   .service-showcase .service-feature-image { aspect-ratio: 1.5; }
-  .service-feature-link figcaption { flex-wrap: wrap; }
   .strategy-cta { align-items: start; flex-direction: column; }
   .footer-inner nav { gap: 14px; flex-wrap: wrap; }
   .contact-steps { grid-template-columns: 1fr; }
@@ -620,7 +621,7 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
     .contact-hero { --orbit-x: 42%; --portrait-size: 12%; min-height: 565px; padding-block: 184px 35px; }
     .contact-hero-copy p { margin-block: 12px 17px; font-size: 14px; line-height: 1.5; }
     .contact-hero-copy .button { min-height: 44px; gap: 7px; padding-inline-start: 10px; font-size: 13px; }
-    .contact-hero-copy .link-arrow { --arrow-size: 29px; font-size: 14px; }
+    .contact-hero-copy .link-arrow { --arrow-size: 29px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {

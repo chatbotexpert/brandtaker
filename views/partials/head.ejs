@@ -34,11 +34,7 @@
       </nav>
       <a class="button button-dark header-cta" href="/contact" <%- page === 'contact' ? 'aria-current="page"' : '' %>>
         Contact
-        <span class="link-arrow" aria-hidden="true">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 15 15 5M7 5h8v8"/>
-          </svg>
-        </span>
+        <%- include('link-arrow') %>
       </a>
     </div>
   </header>

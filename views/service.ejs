@@ -1,12 +1,12 @@
 <%- include('partials/head') %>
 <main id="main" class="wrap section-space service-detail" tabindex="-1">
-  <a class="back-link" href="/services"><span class="link-arrow" aria-hidden="true">←</span> All services</a>
+  <a class="back-link" href="/services"><%- include('partials/link-arrow', { direction: 'left' }) %> All services</a>
   <div class="detail-grid">
     <section aria-labelledby="detail-title">
       <span class="service-icon <%= service.color %>" aria-hidden="true"><%- include('partials/service-icon', { icon: service.icon }) %></span>
       <h1 id="detail-title"><%= service.title %></h1>
       <p class="hero-summary"><%= service.detail %></p>
-      <a class="button button-accent" href="/contact?service=<%= service.slug %>">Talk to us <span class="link-arrow" aria-hidden="true">↗</span></a>
+      <a class="button button-accent" href="/contact?service=<%= service.slug %>">Talk to us <%- include('partials/link-arrow') %></a>
     </section>
     <aside class="detail-panel <%= service.color %>" aria-labelledby="deliverables-title">
       <h2 id="deliverables-title">What we can handle</h2>
