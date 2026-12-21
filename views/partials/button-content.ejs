@@ -1,0 +1,7 @@
+<span class="button-label">
+  <span class="button-label-text">
+    <%= label %>
+    <span class="button-label-copy" aria-hidden="true"><%= label %></span>
+  </span>
+</span>
+<%- include('link-arrow', { direction: typeof direction === 'undefined' ? 'right' : direction }) %>

@@ -16,7 +16,7 @@
     <div class="contact-hero-copy">
       <h1 id="contact-title">Let’s talk <em>growth.</em></h1>
       <p>Tell us what you sell, where you’re selling it, and what you’d like to improve. We’ll respond within one business day.</p>
-      <a class="button button-accent" href="#contact-form"><%= canSendInquiry ? 'Start an inquiry' : 'Get in touch' %> <%- include('partials/link-arrow', { direction: 'down' }) %></a>
+      <a class="button button-accent" href="#contact-form"><%- include('partials/button-content', { label: canSendInquiry ? 'Start an inquiry' : 'Get in touch', direction: 'down' }) %></a>
     </div>
   </section>
 
@@ -37,13 +37,13 @@
           <span class="contact-success-mark" aria-hidden="true">✓</span>
           <h2>Message received</h2>
           <p>Thanks for reaching out. We’ll review your inquiry and reply to the work email you provided within one business day.</p>
-          <a class="button button-dark" href="/process">Explore our process <%- include('partials/link-arrow') %></a>
+          <a class="button button-dark" href="/process"><%- include('partials/button-content', { label: 'Explore our process' }) %></a>
         </div>
       <% } else if (!canSendInquiry) { %>
         <div class="form-success">
           <h2>Request a strategy call by email</h2>
           <p>Send us your storefront link, the marketplaces you sell in, and what you’d like to improve.</p>
-          <a class="button button-accent" href="mailto:hello@brandtaker.com?subject=Amazon%20strategy%20call">Email BrandTaker <%- include('partials/link-arrow') %></a>
+          <a class="button button-accent" href="mailto:hello@brandtaker.com?subject=Amazon%20strategy%20call"><%- include('partials/button-content', { label: 'Email BrandTaker' }) %></a>
         </div>
       <% } else { %>
         <form action="/contact#contact-form" method="post" aria-labelledby="contact-form-title">
@@ -81,7 +81,7 @@
             </div>
           </div>
           <div hidden><label>Leave this field empty<input name="websiteConfirm" tabindex="-1" autocomplete="off"></label></div>
-          <button type="submit" class="button button-accent">Send inquiry <%- include('partials/link-arrow') %></button>
+          <button type="submit" class="button button-accent"><%- include('partials/button-content', { label: 'Send inquiry' }) %></button>
         </form>
       <% } %>
     </div>

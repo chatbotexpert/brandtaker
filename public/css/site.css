@@ -65,12 +65,17 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .header-cta { justify-self: end; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 17px; min-height: 52px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: background .22s, color .22s, border-color .22s; }
-.link-arrow { --arrow-size: 26px; display: inline-grid; flex: none; width: var(--arrow-size); height: var(--arrow-size); place-items: center; vertical-align: middle; border-radius: 50%; background: var(--peach); color: var(--ink); transition: background-color .25s ease, transform .34s ease-in-out; }
+.link-arrow { --arrow-size: 26px; display: inline-grid; flex: none; width: var(--arrow-size); height: var(--arrow-size); place-items: center; vertical-align: middle; border-radius: 50%; background: var(--peach); color: var(--ink); transition: background-color .25s ease; }
 .link-arrow svg { display: block; width: 49%; height: 49%; }
 .link-arrow[data-direction="down"] svg { transform: rotate(90deg); }
 .link-arrow[data-direction="left"] svg { transform: rotate(180deg); }
+.button-label { overflow: hidden; line-height: 1.35; }
+.button-label-text { position: relative; display: block; }
+.button-label-copy { position: absolute; top: 100%; left: 0; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(a, button):hover .link-arrow { transform: translateX(2px); }
+  .button-label-text, .link-arrow svg { transition: transform .24s cubic-bezier(.35, 0, .2, 1); }
+  .button:is(:hover, :focus-visible) .button-label-text { transform: translateY(-100%); }
+  :is(a, button):is(:hover, :focus-visible) .link-arrow[data-direction="right"] svg { transform: rotate(-45deg); }
   .header-cta:hover { transform: translateY(-3px); }
 }
 .button:has(.link-arrow) { padding-inline-end: 5px; gap: 12px; }

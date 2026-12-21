@@ -2,6 +2,6 @@
 <main id="main" class="wrap page-hero">
   <h1><%= title %></h1>
   <p class="hero-summary"><%= message %></p>
-  <a href="/" class="button button-accent">Back to home <%- include('partials/link-arrow') %></a>
+  <a href="/" class="button button-accent"><%- include('partials/button-content', { label: 'Back to home' }) %></a>
 </main>
 <%- include('partials/footer') %>

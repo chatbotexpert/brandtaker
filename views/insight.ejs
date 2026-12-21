@@ -33,7 +33,7 @@
   <section class="wrap section-space" aria-labelledby="related-guides-title">
     <div class="section-heading reveal"><h2 id="related-guides-title">More <em>guides.</em></h2></div>
     <div class="insight-grid related-guides"><% related.forEach((guide) => { %><%- include('partials/insight-card', { guide, category: insightCategories[guide.category] }) %><% }); %></div>
-    <a class="button button-outline section-link" href="/insights#newsletter">Get the weekly guide <%- include('partials/link-arrow') %></a>
+    <a class="button button-outline section-link" href="/insights#newsletter"><%- include('partials/button-content', { label: 'Get the weekly guide' }) %></a>
   </section>
 </main>
 <%- include('partials/footer') %>

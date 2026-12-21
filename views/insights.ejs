@@ -5,7 +5,7 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">Insights</span></nav>
       <h1 id="insights-title">Playbooks for <em>profitable Amazon growth.</em></h1>
       <p class="hero-summary">Tactical guides, PPC breakdowns, creative tear-downs, and operational insights straight from our dedicated account pods.</p>
-      <a class="button button-accent" href="#featured-insight-title">Read the featured guide <%- include('partials/link-arrow', { direction: 'down' }) %></a>
+      <a class="button button-accent" href="#featured-insight-title"><%- include('partials/button-content', { label: 'Read the featured guide', direction: 'down' }) %></a>
     </div>
     <%- include('partials/hero-art', { image: 'hero-insights' }) %>
   </section>
@@ -18,7 +18,7 @@
         <h2 id="featured-insight-title" tabindex="-1"><%= featured.title %></h2>
         <p><%= featured.excerpt %></p>
         <p class="insight-meta"><span><%= featured.author %></span><span aria-hidden="true">·</span><time datetime="<%= featured.date %>"><%= featured.dateLabel %></time><span aria-hidden="true">·</span><span><%= featured.readTime %> min read</span></p>
-        <a class="button button-dark" href="/insights/<%= featured.slug %>">Read Article <%- include('partials/link-arrow') %></a>
+        <a class="button button-dark" href="/insights/<%= featured.slug %>"><%- include('partials/button-content', { label: 'Read Article' }) %></a>
       </div>
     </article>
   </section>
@@ -59,7 +59,7 @@
           <label for="newsletter-email">Email address</label>
           <div class="newsletter-fields">
             <input id="newsletter-email" name="email" type="email" autocomplete="email" maxlength="254" required value="<%= email %>" <%- invalidEmail ? 'aria-invalid="true" aria-describedby="newsletter-error"' : '' %>>
-            <button type="submit" class="button button-accent">Subscribe <%- include('partials/link-arrow') %></button>
+            <button type="submit" class="button button-accent"><%- include('partials/button-content', { label: 'Subscribe' }) %></button>
           </div>
           <% if (error) { %><p id="newsletter-error" class="newsletter-error" role="alert"><%= error %></p><% } %>
         </form>
@@ -70,7 +70,7 @@
   <section class="wrap section-space" aria-labelledby="insights-cta-title">
     <div class="cta-panel strategy-cta reveal">
       <div><h2 id="insights-cta-title">Rather have our team <em>execute this for you?</em></h2><p>Book a free call and we'll review your account against these exact playbooks.</p></div>
-      <a class="button button-dark" href="/contact">Book a free strategy call <%- include('partials/link-arrow') %></a>
+      <a class="button button-dark" href="/contact"><%- include('partials/button-content', { label: 'Book a free strategy call' }) %></a>
     </div>
   </section>
 </main>

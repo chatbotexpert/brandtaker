@@ -33,8 +33,7 @@
         <a class="mobile-contact" href="/contact" <%- page === 'contact' ? 'aria-current="page"' : '' %>>Contact</a>
       </nav>
       <a class="button button-dark header-cta" href="/contact" <%- page === 'contact' ? 'aria-current="page"' : '' %>>
-        Contact
-        <%- include('link-arrow') %>
+        <%- include('button-content', { label: 'Contact' }) %>
       </a>
     </div>
   </header>
