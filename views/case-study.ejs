@@ -1,0 +1,77 @@
+<%- include('partials/head') %>
+<main id="main" class="case-reader" tabindex="-1">
+  <article aria-labelledby="case-title">
+    <header class="wrap case-reader-hero">
+      <div class="case-reader-intro">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">BrandTaker</a><span aria-hidden="true">/</span><a href="/case-studies#case-grid-title">Case Studies</a>
+        </nav>
+        <p class="case-study-category <%= study.category %>"><%= caseCategories[study.category] %></p>
+        <h1 id="case-title"><%= study.headline %></h1>
+        <dl class="case-reader-meta">
+          <div><dt>Category</dt><dd><%= study.niche %></dd></div>
+          <div><dt>Marketplaces</dt><dd><%= study.markets.join(' · ') %></dd></div>
+        </dl>
+        <p class="modeled-disclosure">Illustrative scenario based on a fictional account and modeled outcomes.</p>
+      </div>
+      <div class="project-image"><img src="/images/<%= study.image %>" alt="<%= study.alt %>" width="1536" height="1024" fetchpriority="high"></div>
+    </header>
+
+    <section class="wrap case-reader-results" aria-labelledby="case-results-title">
+      <h2 id="case-results-title">Results at a glance</h2>
+      <dl class="case-reader-metrics">
+        <% study.metrics.forEach((metric) => { %>
+          <div>
+            <dt><%= metric.label %></dt>
+            <dd><strong><%= metric.value %></strong><span><%= metric.detail %></span></dd>
+          </div>
+        <% }); %>
+      </dl>
+    </section>
+
+    <div class="wrap section-space case-reader-story">
+      <section class="reveal" aria-labelledby="case-challenge">
+        <h2 id="case-challenge">The challenge</h2>
+        <p><%= study.challenge %></p>
+      </section>
+      <section class="reveal" aria-labelledby="case-strategy">
+        <h2 id="case-strategy">The strategy</h2>
+        <p><%= study.strategy %></p>
+      </section>
+      <section class="reveal" aria-labelledby="case-outcome">
+        <h2 id="case-outcome">The modeled outcome</h2>
+        <p><%= study.results %></p>
+      </section>
+    </div>
+  </article>
+
+  <section class="wrap section-space" aria-labelledby="related-cases-title">
+    <div class="section-heading reveal"><h2 id="related-cases-title">Explore other <em>case studies.</em></h2></div>
+    <div class="case-reader-related">
+      <% related.forEach((item) => { %>
+        <a class="case-reader-related-link reveal" href="/case-studies/<%= item.id %>">
+          <div class="project-image"><img src="/images/<%= item.image %>" alt="" width="1536" height="1024" loading="lazy"></div>
+          <div>
+            <p class="case-study-niche"><%= item.niche %></p>
+            <h3><%= item.headline %></h3>
+          </div>
+          <%- include('partials/link-arrow') %>
+        </a>
+      <% }); %>
+    </div>
+    <a class="button button-outline section-link" href="/case-studies#case-grid-title">
+      <%- include('partials/button-content', { label: 'All case studies', direction: 'left' }) %>
+    </a>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="case-reader-cta">
+    <div class="cta-panel strategy-cta reveal">
+      <div>
+        <h2 id="case-reader-cta">Where could your <em>brand grow?</em></h2>
+        <p>Share your Amazon account goals and we’ll map out where to focus first.</p>
+      </div>
+      <a class="button button-dark" href="/contact"><%- include('partials/button-content', { label: 'Book a free strategy call' }) %></a>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

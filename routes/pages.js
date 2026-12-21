@@ -29,6 +29,21 @@ router.get('/case-studies', (req, res) => {
   res.render('case-studies', { title: 'Amazon Case Studies', page: 'case-studies', caseCategories, caseStudies, caseTotals, spotlight, spotlightRows, testimonials });
 });
 
+router.get('/case-studies/:id', (req, res, next) => {
+  const study = caseStudies.find(({ id }) => id === req.params.id);
+  if (!study) return next();
+
+  const otherStudies = caseStudies.filter((item) => item !== study);
+  const related = [
+    ...otherStudies.filter((item) => item.category === study.category),
+    ...otherStudies.filter((item) => item.category !== study.category)
+  ].slice(0, 2);
+
+  return res.render('case-study', {
+    title: study.headline, description: study.challenge, page: 'case-studies', study, caseCategories, related
+  });
+});
+
 router.get('/process', (req, res) => {
   res.render('process', { title: 'Our Amazon Growth Process', page: 'process', roadmap, weeklyReport, podRoles, processFaqs });
 });

@@ -44,14 +44,9 @@
             <dl class="case-metrics" aria-label="Modeled metrics">
               <% study.metrics.forEach((metric) => { %><div><dt><%= metric.label %></dt><dd><strong><%= metric.value %></strong><span><%= metric.detail %></span></dd></div><% }); %>
             </dl>
-            <details class="case-study-detail">
-              <summary>Read the scenario<span class="faq-toggle" aria-hidden="true"></span></summary>
-              <dl>
-                <div><dt>Challenge</dt><dd><%= study.challenge %></dd></div>
-                <div><dt>Strategy</dt><dd><%= study.strategy %></dd></div>
-                <div><dt>Modeled outcome</dt><dd><%= study.results %></dd></div>
-              </dl>
-            </details>
+            <a class="case-study-link" href="/case-studies/<%= study.id %>" aria-label="Read case study: <%= study.headline %>">
+              Read case study <%- include('partials/link-arrow') %>
+            </a>
           </div>
         </article>
       <% }); %>
@@ -77,6 +72,7 @@
             </tbody>
           </table>
           <p class="spotlight-note">Conversion compares the selected listings with A+ Content across both periods.</p>
+          <a class="offering-link" href="/case-studies/<%= spotlight.id %>">Read the full scenario <%- include('partials/link-arrow') %></a>
         </div>
       </div>
     </div>
