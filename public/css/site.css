@@ -41,9 +41,8 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 
 .site-header { position: sticky; z-index: 5; top: 0; background: rgb(249 248 244 / .76); border-bottom: 1px solid rgb(225 222 214 / .6); backdrop-filter: blur(18px) saturate(1.2); }
 .header-inner { min-height: 82px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-.wordmark { display: inline-flex; align-items: center; width: max-content; font-size: 27px; font-weight: 800; letter-spacing: -.085em; line-height: 1; }
-.brand-mark { color: #db3e22; font-size: 28px; line-height: 1; margin-right: 7px; letter-spacing: 0; }
-.brand-period { color: #db3e22; margin-left: 1px; }
+.wordmark { display: block; width: 166px; }
+.wordmark img { width: 100%; height: auto; }
 .site-nav { display: flex; align-items: center; gap: 3px; padding: 5px; border: 1px solid rgb(225 222 214 / .8); border-radius: 14px; background: rgb(239 237 230 / .72); }
 .site-nav a, .nav-dropdown summary { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 15px; border-radius: 9px; color: var(--muted); font-size: 14px; font-weight: 800; line-height: 1.2; white-space: nowrap; transition: background .2s, color .2s; }
 .site-nav a:hover, .nav-dropdown summary:hover, .nav-dropdown[open] summary { background: var(--white); color: var(--ink); }
@@ -494,8 +493,7 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
 
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 38px); }
-  .wordmark { font-size: 24px; }
-  .brand-mark { font-size: 25px; }
+  .wordmark { width: 145px; }
   .home-hero, .contact-layout, .detail-grid { grid-template-columns: 1fr; }
   .home-hero { gap: 23px; padding-block: 35px 23px; }
   .hero-copy { padding-block: 0; }

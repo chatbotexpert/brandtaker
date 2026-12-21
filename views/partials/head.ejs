@@ -6,7 +6,7 @@
   <meta name="description" content="<%= locals.description || 'BrandTaker manages Amazon advertising, listings, creative, catalog, and operations for Seller and Vendor Central accounts, with weekly reporting against your profit target.' %>">
   <meta name="theme-color" content="#f9f8f4">
   <title><%= title %> | BrandTaker</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
   <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script defer src="/js/site.js"></script>
@@ -15,7 +15,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="/" class="wordmark" aria-label="BrandTaker home"><span class="brand-mark" aria-hidden="true">✳</span>BrandTaker<span class="brand-period">.</span></a>
+      <%- include('wordmark') %>
       <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a href="/" <%- page === 'home' ? 'aria-current="page"' : '' %>>Home</a>
