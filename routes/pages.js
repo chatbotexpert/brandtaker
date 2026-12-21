@@ -7,6 +7,7 @@ const {
 const { caseCategories, caseStudies, caseTotals, spotlight, spotlightRows } = require('../case-studies');
 const { articles, categories: insightCategories } = require('../insights');
 const { saveSubmission, submissionsAvailable } = require('../submission-store');
+const { notifyInquiry } = require('../inquiry-email');
 
 const router = Router();
 const limits = { name: 100, email: 254, company: 300, service: 80, message: 3000 };
@@ -133,16 +134,23 @@ router.post('/contact', async (req, res) => {
   if (Object.keys(errors).length) return renderContact(res, { fields, errors, status: 422 });
 
   const id = randomUUID();
+  const inquiry = {
+    id,
+    receivedAt: new Date().toISOString(),
+    ...fields,
+    service: service?.title || ''
+  };
   try {
-    await saveSubmission('inquiries', id, {
-      id,
-      receivedAt: new Date().toISOString(),
-      ...fields,
-      service: service?.title || ''
-    });
+    await saveSubmission('inquiries', id, inquiry);
   } catch (error) {
     console.error('Contact submission could not be saved:', error.code || error.name);
     return renderContact(res, { fields, errors: { form: 'We couldn’t save your inquiry. Try again or email hello@brandtaker.com.' }, status: 503 });
+  }
+
+  try {
+    await notifyInquiry(inquiry);
+  } catch (error) {
+    console.error('Inquiry saved but email notification failed:', id, error.message);
   }
 
   return res.redirect(303, '/contact?sent=1#contact-success');

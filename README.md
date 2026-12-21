@@ -37,6 +37,20 @@ The Case Studies page uses separate modeled scenarios in `case-studies.js`. Summ
 
 `POST /insights/subscribe` validates and deduplicates email addresses. Local runs write to `data/newsletter/` unless `NEWSLETTER_DATA_DIR` is set. Email delivery is separate from the website.
 
+## Inquiry email notifications
+
+Set these server-only variables in the Vercel Production environment and redeploy to enable inbox notifications.
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | A Resend API key with permission to send email |
+| `CONTACT_EMAIL_FROM` | Sender on a domain verified in Resend, such as `BrandTaker <inquiries@updates.example.com>` |
+| `CONTACT_EMAIL_TO` | Inbox that should receive new inquiries |
+
+The visitor’s work email is the Reply-To address. Vercel logs the inquiry reference if email fails, and the private record remains available in Blob storage. For a pre-domain check, Resend’s `onboarding@resend.dev` sender can deliver to the email on the Resend account. [Resend email setup](https://vercel.com/academy/build-and-launch-with-ai/prepare-email)
+
+After connecting storage and email, submit a labeled test through the live form, confirm it is saved in the private store, and check the destination inbox and Reply-To.
+
 ## Vercel form storage
 
 In the Vercel project’s Storage tab, create or connect a **Private Blob** store to the Production environment and deploy again. The connection supplies `BLOB_STORE_ID` for Vercel authentication. The app can also use `BLOB_READ_WRITE_TOKEN` when set. The store receives JSON records under `inquiries/` and `newsletter/`.
