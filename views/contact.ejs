@@ -1,0 +1,84 @@
+<%- include('partials/head') %>
+<main id="main" class="contact-page" tabindex="-1">
+  <section class="wrap section-space contact-layout" aria-labelledby="contact-title">
+    <div class="contact-intro">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+      <h1 id="contact-title">Let's talk <em>growth.</em></h1>
+      <p class="hero-summary">Tell us what you sell, where you're selling it, and what you'd like to improve. We'll respond within 1 business day.</p>
+      <dl class="contact-details">
+        <div><dt>Email</dt><dd><a href="mailto:hello@brandtaker.com">hello@brandtaker.com <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>Response time</dt><dd>Within 24 hours on business days</dd></div>
+        <div><dt>Availability</dt><dd>Global Amazon Marketplaces — US, UK, EU, UAE, CA</dd></div>
+      </dl>
+      <p class="contact-trust">No hard pitch—just an honest audit of your biggest profit opportunities.</p>
+    </div>
+
+    <div id="contact-form" class="form-panel contact-panel<%= sent ? ' contact-panel-sent' : '' %>" tabindex="-1">
+      <% if (sent) { %>
+        <div id="contact-success" class="form-success" role="status" tabindex="-1">
+          <span class="contact-success-mark" aria-hidden="true">✓</span>
+          <h2>Message received</h2>
+          <p>Thanks for reaching out. We’ll review your inquiry and reply to the work email you provided within one business day.</p>
+          <a class="button button-dark" href="/process">Explore our process <span aria-hidden="true">↗</span></a>
+        </div>
+      <% } else { %>
+        <form action="/contact#contact-form" method="post" aria-labelledby="contact-form-title">
+          <h2 id="contact-form-title">Tell us about your project</h2>
+          <p class="form-note">Name, work email, and project details are required.</p>
+          <% if (Object.keys(errors).length) { %><p class="form-error notice" role="alert"><%= errors.form || 'Check the highlighted fields and try again.' %></p><% } %>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" autocomplete="name" maxlength="100" required value="<%= fields.name || '' %>" <%- errors.name ? 'aria-invalid="true" aria-describedby="name-error"' : '' %>>
+              <% if (errors.name) { %><span id="name-error" class="form-error"><%= errors.name %></span><% } %>
+            </div>
+            <div class="form-field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter an address such as name@example.com." required value="<%= fields.email || '' %>" <%- errors.email ? 'aria-invalid="true" aria-describedby="email-error"' : '' %>>
+              <% if (errors.email) { %><span id="email-error" class="form-error"><%= errors.email %></span><% } %>
+            </div>
+            <div class="form-field">
+              <label for="company">Company / Brand URL</label>
+              <input id="company" name="company" autocomplete="organization" maxlength="300" value="<%= fields.company || '' %>" <%- errors.company ? 'aria-invalid="true" aria-describedby="company-error"' : '' %>>
+              <% if (errors.company) { %><span id="company-error" class="form-error"><%= errors.company %></span><% } %>
+            </div>
+            <div class="form-field">
+              <label for="service">Service</label>
+              <select id="service" name="service" <%- errors.service ? 'aria-invalid="true" aria-describedby="service-error"' : '' %>>
+                <option value="">Choose a service</option>
+                <% services.forEach((service) => { %><option value="<%= service.slug %>" <%= fields.service === service.slug ? 'selected' : '' %>><%= service.title %></option><% }); %>
+              </select>
+              <% if (errors.service) { %><span id="service-error" class="form-error"><%= errors.service %></span><% } %>
+            </div>
+            <div class="form-field full-field">
+              <label for="message">Project details</label>
+              <textarea id="message" name="message" rows="5" maxlength="3000" required <%- errors.message ? 'aria-invalid="true" aria-describedby="message-error"' : '' %>><%= fields.message || '' %></textarea>
+              <% if (errors.message) { %><span id="message-error" class="form-error"><%= errors.message %></span><% } %>
+            </div>
+          </div>
+          <div hidden><label>Leave this field empty<input name="websiteConfirm" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="button button-accent">Send inquiry <span aria-hidden="true">↗</span></button>
+        </form>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="contact-next-title">
+    <div class="section-heading reveal"><h2 id="contact-next-title">What happens <em>next.</em></h2></div>
+    <ol class="service-grid contact-steps" role="list">
+      <% contactSteps.forEach((step, index) => { %>
+        <li class="service-card reveal">
+          <span aria-hidden="true"><%= String(index + 1).padStart(2, '0') %> /</span>
+          <h3><%= step.title %></h3>
+          <p><%= step.description %></p>
+        </li>
+      <% }); %>
+    </ol>
+  </section>
+
+  <section class="wrap section-space contact-faq" aria-labelledby="contact-faq-title">
+    <div class="reveal"><h2 id="contact-faq-title">Before <em>we talk.</em></h2></div>
+    <%- include('partials/faq-list', { questions: contactFaqs, group: 'contact-faq' }) %>
+  </section>
+</main>
+<%- include('partials/footer') %>

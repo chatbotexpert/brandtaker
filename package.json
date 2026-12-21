@@ -1,0 +1,14 @@
+{
+  "name": "brandtaker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "ejs": "3.1.10",
+    "express": "5.2.1"
+  }
+}

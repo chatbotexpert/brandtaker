@@ -1,0 +1,105 @@
+<%- include('partials/head') %>
+<main id="main" class="process-page" tabindex="-1">
+  <section class="wrap page-hero gradient-hero process-hero" aria-labelledby="process-page-title">
+    <div class="gradient-hero-copy">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">Process</span></nav>
+      <h1 id="process-page-title">A clear roadmap <em>from audit to profit.</em></h1>
+      <p class="hero-summary">No guesswork, no disappearing act. Here is how our dedicated Amazon pods onboard your account, stabilize margins, and scale growth week by week.</p>
+      <a class="button button-accent" href="/contact">Book a Strategy Call <span aria-hidden="true">↗</span></a>
+    </div>
+    <%- include('partials/hero-art', { image: 'hero-process' }) %>
+  </section>
+
+  <section class="wrap section-space process-roadmap" aria-labelledby="roadmap-title">
+    <div class="roadmap-intro reveal">
+      <h2 id="roadmap-title">Your growth <em>roadmap.</em></h2>
+      <p>We establish the baseline first, fix the issues costing you money, and use what we learn to decide where to scale.</p>
+    </div>
+    <ol class="roadmap-timeline" role="list">
+      <% roadmap.forEach((phase, index) => { %>
+        <li class="roadmap-phase reveal">
+          <span class="roadmap-number" aria-hidden="true"><%= String(index + 1).padStart(2, '0') %></span>
+          <article class="roadmap-card">
+            <p class="roadmap-period"><%= phase.period %></p>
+            <h3><%= phase.title %></h3>
+            <p class="roadmap-summary"><%= phase.summary %></p>
+            <details class="roadmap-detail" <%= index === 0 ? 'open' : '' %>>
+              <summary>What we work on<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <div class="roadmap-detail-copy">
+                <ul><% phase.tasks.forEach((task) => { %><li><%= task %></li><% }); %></ul>
+                <p><strong>What you get</strong> <%= phase.outcome %></p>
+              </div>
+            </details>
+          </article>
+        </li>
+      <% }); %>
+    </ol>
+  </section>
+
+  <section class="work-section section-space" aria-labelledby="weekly-report-title">
+    <div class="wrap">
+      <div class="section-heading reveal">
+        <h2 id="weekly-report-title">What you get <em>every week.</em></h2>
+        <p>Your report connects sales, spend, and profit to the work completed and the decisions needed next.</p>
+      </div>
+      <div class="weekly-report-grid">
+        <div class="report-preview weekly-snapshot reveal">
+          <h3>Weekly account snapshot</h3>
+          <p class="snapshot-note">Illustrative figures for one reporting week.</p>
+          <dl>
+            <% weeklyReport.metrics.forEach((metric) => { %>
+              <div><dt><%= metric.label %></dt><dd><strong><%= metric.value %></strong><span><%= metric.prior %></span></dd></div>
+            <% }); %>
+          </dl>
+          <p class="snapshot-note">TACoS is ad spend divided by total Amazon revenue.</p>
+        </div>
+        <div class="weekly-report-notes reveal">
+          <article class="service-card">
+            <h3>Top three wins &amp; completed tasks</h3>
+            <ol><% weeklyReport.completed.forEach((item) => { %><li><%= item %></li><% }); %></ol>
+          </article>
+          <article class="service-card">
+            <h3>Next week’s priorities</h3>
+            <ol><% weeklyReport.priorities.forEach((item) => { %><li><%= item %></li><% }); %></ol>
+          </article>
+          <article class="service-card weekly-contact-note">
+            <h3>Slack or email, plus a strategy call</h3>
+            <p>Reach your dedicated account director through Slack or email. Every two weeks, we review performance and agree on the next decisions together.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="pod-title">
+    <div class="section-heading reveal">
+      <h2 id="pod-title">Meet your <em>Amazon pod.</em></h2>
+      <p>Four roles cover your account. Your account director coordinates the work and keeps you informed.</p>
+    </div>
+    <div class="pod-grid">
+      <% podRoles.forEach((role) => { %>
+        <article class="service-card reveal">
+          <span class="service-icon <%= role.color %>" aria-hidden="true"><%- include('partials/service-icon', { icon: role.icon }) %></span>
+          <h3><%= role.title %></h3>
+          <p><%= role.description %></p>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="wrap section-space process-faq" aria-labelledby="process-faq-title">
+    <div class="reveal"><h2 id="process-faq-title">What to <em>expect.</em></h2></div>
+    <%- include('partials/faq-list', { questions: processFaqs, group: 'process-faq' }) %>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="process-cta-title">
+    <div class="cta-panel strategy-cta reveal">
+      <div>
+        <h2 id="process-cta-title">Ready to put a real system behind <em>your Amazon growth?</em></h2>
+        <p>Book a free call and we'll walk you through your exact 90-day roadmap.</p>
+      </div>
+      <a class="button button-dark" href="/contact">Book a free strategy call <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

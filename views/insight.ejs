@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+<main id="main" tabindex="-1">
+  <article class="wrap insight-reader" aria-labelledby="guide-title">
+    <header class="insight-reader-header">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><a href="/insights">Insights</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
+        <p class="insight-category"><%= insightCategories[article.category].name %></p>
+        <h1 id="guide-title"><%= article.title %></h1>
+        <p class="hero-summary"><%= article.excerpt %></p>
+        <p class="insight-meta"><span><%= article.author %></span><span aria-hidden="true">·</span><time datetime="<%= article.date %>"><%= article.dateLabel %></time><span aria-hidden="true">·</span><span><%= article.readTime %> min read</span></p>
+      </div>
+      <nav class="insight-contents" aria-label="Article contents">
+        <p>In this guide</p>
+        <ol><% article.sections.forEach((section, index) => { %><li><a href="#section-<%= index + 1 %>"><%= section.title %></a></li><% }); %></ol>
+        <a href="/insights">← All insights</a>
+      </nav>
+    </header>
+    <div class="insight-prose">
+        <% article.sections.forEach((section, index) => { %>
+          <section aria-labelledby="section-<%= index + 1 %>">
+            <h2 id="section-<%= index + 1 %>" tabindex="-1"><%= section.title %></h2>
+            <% section.paragraphs.forEach((paragraph) => { %><p><%= paragraph %></p><% }); %>
+            <% if (section.bullets) { %><ul><% section.bullets.forEach((item) => { %><li><%= item %></li><% }); %></ul><% } %>
+          </section>
+        <% }); %>
+        <section class="insight-sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Amazon references</h2>
+          <ul><% article.sources.forEach((source) => { %><li><a href="<%= source.url %>"><%= source.label %></a></li><% }); %></ul>
+        </section>
+    </div>
+  </article>
+
+  <section class="wrap section-space" aria-labelledby="related-guides-title">
+    <div class="section-heading reveal"><h2 id="related-guides-title">More <em>guides.</em></h2></div>
+    <div class="insight-grid related-guides"><% related.forEach((guide) => { %><%- include('partials/insight-card', { guide, category: insightCategories[guide.category] }) %><% }); %></div>
+    <a class="button button-outline section-link" href="/insights#newsletter">Get the weekly guide <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<%- include('partials/footer') %>

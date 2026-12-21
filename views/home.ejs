@@ -1,0 +1,132 @@
+<%- include('partials/head') %>
+<main id="main" class="amazon-home" tabindex="-1">
+  <section class="wrap home-hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Grow on Amazon.<br><em>Protect profit.</em></h1>
+      <p class="hero-summary">One dedicated team runs your ads, listings, creative, catalog, and operations. We agree on a profit target and show you what’s moving it every week.</p>
+      <div class="actions">
+        <a class="button button-accent" href="/contact">Request a free strategy call <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="#work">See growth examples <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="home-hero-media">
+      <div class="hero-visual"><img src="/images/hero.webp" alt="" fetchpriority="high" width="1536" height="1024"></div>
+      <div class="hero-report">
+        <p class="report-label">Weekly report</p>
+        <p>Revenue · TACoS · Profit</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap home-trust" aria-label="Account support and reporting">
+    <dl>
+      <div><dt>Seller &amp; Vendor Central</dt><dd>2 account models</dd></div>
+      <div><dt>Amazon specialist services</dt><dd>6 capabilities</dd></div>
+      <div><dt>Performance reviews</dt><dd>Weekly</dd></div>
+      <div><dt>Account ownership</dt><dd>1 dedicated team</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap section-space" id="services" aria-labelledby="services-title">
+    <div class="section-heading reveal">
+      <h2 id="services-title">Your whole account.<br><em>One team.</em></h2>
+      <p>We coordinate PPC, SEO, product listings, creative, and inventory so decisions in one part of your account support the rest.</p>
+    </div>
+    <%- include('partials/service-grid', { services, showDeliverables: true }) %>
+    <a class="button button-outline section-link" href="/services">Explore Amazon services <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="work-section section-space" id="work" aria-labelledby="work-title" tabindex="-1">
+    <div class="wrap">
+      <div class="section-heading reveal">
+        <h2 id="work-title">What we’d change.<br><em>What we’d measure.</em></h2>
+        <p>Two worked examples show how we would approach growth. The brands and figures are illustrative.</p>
+      </div>
+      <div class="home-cases">
+        <% projects.forEach((project) => { %>
+          <article class="home-case reveal" aria-labelledby="<%= project.id %>-title">
+            <div class="project-image <%= project.color %>"><img src="/images/<%= project.image %>" alt="<%= project.alt %>" width="1536" height="1024" loading="lazy"></div>
+            <div class="home-case-copy">
+              <p class="case-category"><%= project.name %> · <%= project.category %></p>
+              <h3 id="<%= project.id %>-title"><%= project.headline %></h3>
+              <p><%= project.summary %></p>
+              <dl class="case-metrics" aria-label="Illustrative metrics">
+                <% project.metrics.forEach((metric) => { %>
+                  <div><dt><%= metric.label %></dt><dd><strong><%= metric.value %></strong><span><%= metric.detail %></span></dd></div>
+                <% }); %>
+              </dl>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-space" id="process" aria-labelledby="home-process-title" tabindex="-1">
+    <div class="section-heading reveal">
+      <h2 id="home-process-title">From audit <em>to scale.</em></h2>
+      <p>Start with an account audit, agree on a roadmap, and review the work against the same measures each week.</p>
+    </div>
+    <div class="home-process-grid">
+      <ol class="process-steps reveal">
+        <% processSteps.forEach((step, index) => { %>
+          <li><span aria-hidden="true"><%= String(index + 1).padStart(2, '0') %></span><div><h3><%= step.title %></h3><p><%= step.description %></p></div></li>
+        <% }); %>
+      </ol>
+      <aside class="report-preview reveal" aria-labelledby="report-title">
+        <h3 id="report-title">What’s in your weekly report</h3>
+        <dl>
+          <div><dt>Revenue &amp; profit</dt><dd>Sales and contribution profit against the agreed target.</dd></div>
+          <div><dt>Advertising efficiency</dt><dd>Ad spend as a share of total sales (TACoS), alongside campaign and search-term performance.</dd></div>
+          <div><dt>Catalog &amp; inventory</dt><dd>Listing issues, account cases, stock cover, and replenishment risks.</dd></div>
+          <div><dt>Next week’s priorities</dt><dd>Actions, owners, and the decisions we need from your team.</dd></div>
+        </dl>
+        <a class="button button-accent" href="/contact">Discuss your account <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+    <a class="button button-outline section-link" href="/process">Explore our process <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="wrap section-space testimonial-section" aria-labelledby="testimonials-title">
+    <div class="section-heading reveal">
+      <h2 id="testimonials-title" tabindex="-1"><%= testimonials.length ? 'From our clients.' : 'Working with BrandTaker.' %></h2>
+      <% if (!testimonials.length) { %><p>Here’s what you can expect from the team managing your account.</p><% } %>
+    </div>
+    <% if (testimonials.length) { %>
+      <div class="testimonial-grid">
+        <% testimonials.forEach((testimonial) => { %>
+          <figure class="testimonial reveal">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote><%= testimonial.quote %></blockquote>
+            <figcaption><%= testimonial.name %> · <%= testimonial.context %></figcaption>
+          </figure>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="service-grid home-commitments">
+        <article class="service-card reveal"><h3>A named account lead</h3><p>Your lead coordinates ads, creative, catalog, and operations and gives you one place to take questions and decisions.</p></article>
+        <article class="service-card reveal"><h3>A useful weekly report</h3><p>See which changes shipped, how the account performed, and which issues or tradeoffs need your attention.</p></article>
+        <article class="service-card reveal"><h3>Decisions tied to margin</h3><p>We review ad spend, fees, and stock alongside sales so we can explain when it makes sense to scale or pause.</p></article>
+      </div>
+    <% } %>
+  </section>
+
+  <section class="wrap section-space home-faq" id="faq" aria-labelledby="home-faq-title">
+    <div class="reveal">
+      <h2 id="home-faq-title">Common <em>questions.</em></h2>
+      <a class="button button-outline section-link" href="/services#faq-title">More Amazon FAQs <span aria-hidden="true">↗</span></a>
+    </div>
+    <%- include('partials/faq-list', { questions: homeFaqs, group: 'home-amazon-faq' }) %>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="cta-title">
+    <div class="cta-panel strategy-cta reveal">
+      <div>
+        <h2 id="cta-title">Find your next <em>growth opportunity.</em></h2>
+        <p>On a free strategy call, we’ll discuss your goals and identify where to look first for wasted ad spend, listing gaps, or catalog and inventory issues.</p>
+      </div>
+      <a class="button button-dark" href="/contact">Request a free strategy call <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

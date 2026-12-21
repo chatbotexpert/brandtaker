@@ -1,0 +1,93 @@
+<%- include('partials/head') %>
+<main id="main" class="about-page" tabindex="-1">
+  <section class="wrap page-hero gradient-hero about-hero" aria-labelledby="about-title">
+    <div class="gradient-hero-copy">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
+      <h1 id="about-title"><span>Built by operators who care about</span> <em>profit, not vanity metrics.</em></h1>
+      <p class="hero-summary">BrandTaker is a full-service Amazon growth partner helping brands turn chaotic accounts into predictable, high-margin revenue engines.</p>
+      <a class="button button-accent" href="#team">Meet the team <span aria-hidden="true">↓</span></a>
+    </div>
+    <%- include('partials/hero-art', { image: 'hero-about' }) %>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="story-title">
+    <div class="about-story">
+      <div class="about-story-copy reveal">
+        <h2 id="story-title">Our story <em>and mission.</em></h2>
+        <p>BrandTaker started with a problem we see in Amazon accounts. A percentage-of-spend fee can increase when a brand spends more on ads. At the same time, a strong return on ad spend can look good in a dashboard even as fees, returns, or rushed replenishment eat into profit.</p>
+        <p>We built BrandTaker around a flat monthly management fee and a profit target agreed with each brand. Ads, listings, creative, catalog, and operations sit with one pod so that decisions about spend, stock, and content support the same goal.</p>
+        <p>Our mission is to make profitable Amazon growth easier to run and easier to understand. Clients see the numbers each week, know who owns the work, and keep ownership of their accounts.</p>
+      </div>
+      <div class="project-image about-story-image reveal"><img src="/images/about-worktable.webp" alt="Illustration of an e-commerce planning session with product samples and a laptop" width="1536" height="1024" loading="lazy"></div>
+    </div>
+    <dl class="case-overview-metrics about-milestones reveal" aria-label="How BrandTaker is set up">
+      <div><dt>Core Amazon services</dt><dd><%= serviceCount %></dd></div>
+      <div><dt>Roles in each account pod</dt><dd><%= podRoleCount %></dd></div>
+      <div><dt>Seller and Vendor account models</dt><dd>2</dd></div>
+      <div><dt>Initial growth roadmap</dt><dd>90 days</dd></div>
+    </dl>
+  </section>
+
+  <section class="work-section section-space" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="section-heading reveal">
+        <h2 id="values-title">How we <em>operate.</em></h2>
+        <p>These four commitments guide how we price the work, manage your account, and report on progress.</p>
+      </div>
+      <div class="about-values">
+        <% aboutValues.forEach((value, index) => { %>
+          <article class="service-card about-value reveal">
+            <div class="offering-header">
+              <span class="service-icon <%= value.color %>" aria-hidden="true"><%- include('partials/service-icon', { icon: value.icon }) %></span>
+              <span class="offering-number" aria-hidden="true"><%= String(index + 1).padStart(2, '0') %></span>
+            </div>
+            <h3><%= value.title %></h3>
+            <p><%= value.description %></p>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="team">
+    <div class="section-heading reveal">
+      <h2 id="team" tabindex="-1">Meet the <em>team.</em></h2>
+      <p>These leadership roles guide each pod. Your account director coordinates with them and stays your main point of contact.</p>
+    </div>
+    <div class="about-team">
+      <% leadershipRoles.forEach((role) => { %>
+        <article class="service-card about-profile reveal">
+          <div class="about-profile-visual <%= role.color %>" aria-hidden="true"><%- include('partials/service-icon', { icon: role.icon }) %></div>
+          <div class="about-profile-copy"><h3><%= role.title %></h3><p><%= role.description %></p></div>
+        </article>
+      <% }); %>
+    </div>
+    <a class="button button-outline section-link" href="/process">See how our pods work <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="wrap section-space about-comparison" aria-labelledby="comparison-title">
+    <div class="reveal">
+      <h2 id="comparison-title">Why brands choose <em>BrandTaker.</em></h2>
+      <p>Agency arrangements vary. Here’s how common setups compare with the pricing, staffing, and reporting you can expect from BrandTaker.</p>
+    </div>
+    <div class="comparison-panel reveal">
+      <table aria-labelledby="comparison-title">
+        <thead><tr><th scope="col">Area</th><th scope="col">Typical Amazon Agency</th><th scope="col">BrandTaker</th></tr></thead>
+        <tbody>
+          <% agencyComparison.forEach((row) => { %><tr><th scope="row"><%= row.label %></th><td><%= row.typical %></td><td><%= row.brandtaker %></td></tr><% }); %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="about-cta-title">
+    <div class="cta-panel strategy-cta reveal">
+      <div>
+        <h2 id="about-cta-title">Ready to work with a team that <em>treats your brand like its own?</em></h2>
+        <p>Let's review your current Amazon setup and map out your next stage of profitable growth.</p>
+      </div>
+      <a class="button button-dark" href="/contact">Book a free strategy call <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
