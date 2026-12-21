@@ -214,6 +214,24 @@ const agencyComparison = [
   { label: 'Account Ownership', typical: 'Access and ownership arrangements depend on the provider.', brandtaker: 'You retain ownership and approve the access our team needs.' }
 ];
 
+// Portrait filenames use this order. Profile links are from HashTurn's team page.
+const contactPortraits = [
+  ['Iqra Ahsan', 'https://www.linkedin.com/in/iqra-ahsan-dev'],
+  ['Maaz Ahmad', 'https://www.linkedin.com/in/maaz-ahmad-devs/'],
+  ['Zeeshan Bilal', 'https://www.linkedin.com/in/billalzeeshaan/'],
+  ['M. Zaid Nehal', 'https://www.linkedin.com/in/muhammad-zaid-nehal-ab0b3b223/'],
+  ['Rehana Ghaffar', 'https://www.linkedin.com/in/rehana-ghaffar-1703371b6'],
+  ['Aqsa Wazeer', 'https://www.linkedin.com/in/aqsa-wazeer-a899b6417'],
+  ['Muhammad Irfan', 'https://www.linkedin.com/in/irfan-khan1074/'],
+  ['Qazi Zubair', 'https://www.linkedin.com/in/qazi-zubair-928b4b243/'],
+  ['M. Awais Anwar', 'https://www.linkedin.com/in/awais-anwar-6b3b5521b/'],
+  ['Habibullah', 'https://www.linkedin.com/in/habibullah-rashid'],
+  ['Zohaib Rashid', 'https://www.linkedin.com/in/zohaibforai/'],
+  ['Hasnain Ahmad', 'https://www.linkedin.com/in/hasnain-ahmad-pcb'],
+  ['Muhammad Abubakar', 'https://www.linkedin.com/in/muhammadabubakarmughal/'],
+  ['M. Hassaan Sikandar', 'https://www.linkedin.com/in/hassaan-sikandar-ab43923ba/']
+];
+
 const contactSteps = [
   { title: 'Account Review', description: 'We review your brand, category, and public Amazon listings before we meet so we can focus the call on your account.' },
   { title: 'Free Strategy Call', description: 'In 30 minutes, we walk through likely sources of wasted ad spend and quick opportunities to improve profit. Share a recent report if you want to discuss specific numbers.' },
@@ -237,4 +255,4 @@ const homeFaqs = [
 
 const testimonials = [];
 
-module.exports = { services, engagements, amazonFaqs, projects, processSteps, roadmap, weeklyReport, podRoles, processFaqs, aboutValues, leadershipRoles, agencyComparison, contactSteps, contactFaqs, homeFaqs, testimonials };
+module.exports = { services, engagements, amazonFaqs, projects, processSteps, roadmap, weeklyReport, podRoles, processFaqs, aboutValues, leadershipRoles, agencyComparison, contactPortraits, contactSteps, contactFaqs, homeFaqs, testimonials };

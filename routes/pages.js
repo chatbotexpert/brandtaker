@@ -2,7 +2,7 @@ const { Router } = require('express');
 const { createHash, randomUUID } = require('node:crypto');
 const {
   services, engagements, amazonFaqs, projects, processSteps, roadmap, weeklyReport, podRoles, processFaqs,
-  aboutValues, leadershipRoles, agencyComparison, contactSteps, contactFaqs, homeFaqs, testimonials
+  aboutValues, leadershipRoles, agencyComparison, contactPortraits, contactSteps, contactFaqs, homeFaqs, testimonials
 } = require('../content');
 const { caseCategories, caseStudies, caseTotals, spotlight, spotlightRows } = require('../case-studies');
 const { articles, categories: insightCategories } = require('../insights');
@@ -102,7 +102,7 @@ router.post('/insights/subscribe', async (req, res) => {
 function renderContact(res, { fields = {}, errors = {}, sent = false, status = 200 } = {}) {
   const canSendInquiry = submissionsAvailable();
   return res.set('Cache-Control', 'no-store').status(status).render('contact', {
-    title: 'Contact', page: 'contact', services, contactSteps, contactFaqs, fields, errors,
+    title: 'Contact', page: 'contact', services, contactPortraits, contactSteps, contactFaqs, fields, errors,
     sent: canSendInquiry && sent, canSendInquiry
   });
 }

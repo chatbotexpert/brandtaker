@@ -267,7 +267,8 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
 .contact-hero-copy em { display: block; color: #ffc9b5; }
 .contact-hero-copy p { max-width: 41ch; margin: 16px auto 24px; color: #f3e8f4; font-size: clamp(15px, 1.55vw, 19px); line-height: 1.65; }
 .contact-portraits { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: min(100%, 560px); margin-inline: auto; pointer-events: none; }
-.contact-portrait { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border: 2px solid rgb(255 250 248 / .68); border-radius: 50%; background: #7a5b82; box-shadow: 0 5px 14px rgb(19 10 27 / .22); }
+.contact-portrait { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border: 2px solid rgb(255 250 248 / .68); border-radius: 50%; background: #7a5b82; box-shadow: 0 5px 14px rgb(19 10 27 / .22); pointer-events: auto; transition: border-color .22s ease; }
+.contact-portrait:is(:hover, :focus-visible) { border-color: #382938; }
 .contact-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .contact-motion-toggle { display: none; }
 
@@ -648,8 +649,8 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .contact-hero:has(.contact-motion-toggle:not([hidden])) .contact-portraits { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 85%, transparent 100%); }
-    .contact-hero:has(.contact-motion-toggle:not([hidden])) .contact-portrait {
+    .contact-hero:has(.contact-motion-toggle:not([hidden])) .contact-portraits:not(:has(:focus-visible)) { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 85%, transparent 96%); clip-path: inset(0 0 4% 0); }
+    .contact-hero:has(.contact-motion-toggle:not([hidden])) .contact-portraits:not(:has(:focus-visible)) .contact-portrait {
       position: absolute;
       inset: 0 auto auto 0;
       width: var(--portrait-size);
@@ -657,8 +658,12 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
       offset-rotate: auto;
       animation: contact-portrait-loop var(--portrait-rotation-duration) linear infinite;
       animation-delay: calc((-1 * var(--portrait-index) - .5) * var(--portrait-rotation-duration) / var(--portrait-count));
+      animation-play-state: var(--portrait-play-state, running);
     }
-    .contact-hero:has(.contact-motion-toggle[aria-pressed="true"]) .contact-portrait { animation-play-state: paused; }
+    .contact-hero:has(.contact-motion-toggle[aria-pressed="true"]) { --portrait-play-state: paused; }
+    @media (hover: hover) {
+      .contact-portraits:has(.contact-portrait:hover) { --portrait-play-state: paused; }
+    }
     .contact-motion-toggle:not([hidden]) { position: absolute; z-index: 2; top: 12px; right: clamp(12px, 3vw, 40px); display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgb(255 250 248 / .35); border-radius: 50%; background: rgb(255 250 248 / .08); color: var(--white); cursor: pointer; }
     .contact-motion-toggle:hover { background: rgb(255 250 248 / .2); }
     .contact-motion-toggle svg { width: 16px; height: 16px; }

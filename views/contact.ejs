@@ -8,12 +8,13 @@
         <path class="contact-motion-play" d="M6 4v12l10-6z"/>
       </svg>
     </button>
-    <% const portraitCount = 14; %>
-    <div class="contact-portraits" style="--portrait-count: <%= portraitCount %>" aria-hidden="true">
-      <% for (let index = 0; index < portraitCount; index++) { %>
-        <span class="contact-portrait" style="--portrait-index: <%= index %>"><img src="/images/contact-portrait-<%= index + 1 %>.webp?v=team" alt="" width="256" height="256" decoding="async"></span>
-      <% } %>
-    </div>
+    <nav class="contact-portraits" style="--portrait-count: <%= contactPortraits.length %>" aria-label="Team on LinkedIn">
+      <% contactPortraits.forEach(([name, linkedIn], index) => { %>
+        <a class="contact-portrait" style="--portrait-index: <%= index %>" href="<%= linkedIn %>" target="_blank" rel="noopener noreferrer" aria-label="<%= name %> on LinkedIn (opens in a new tab)">
+          <img src="/images/contact-portrait-<%= index + 1 %>.webp?v=team" alt="" width="256" height="256" decoding="async">
+        </a>
+      <% }); %>
+    </nav>
     <div class="contact-hero-copy">
       <h1 id="contact-title">Let’s talk <em>growth.</em></h1>
       <p>Tell us what you sell, where you’re selling it, and what you’d like to improve. We’ll respond within one business day.</p>
