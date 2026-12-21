@@ -8,9 +8,10 @@
         <path class="contact-motion-play" d="M6 4v12l10-6z"/>
       </svg>
     </button>
-    <div class="contact-portraits" aria-hidden="true">
-      <% for (let index = 0; index < 18; index++) { %>
-        <span class="contact-portrait" style="--portrait-index: <%= index %>"><img src="/images/contact-portrait-<%= index % 6 + 1 %>.webp" alt="" width="256" height="256" decoding="async"></span>
+    <% const portraitCount = 14; %>
+    <div class="contact-portraits" style="--portrait-count: <%= portraitCount %>" aria-hidden="true">
+      <% for (let index = 0; index < portraitCount; index++) { %>
+        <span class="contact-portrait" style="--portrait-index: <%= index %>"><img src="/images/contact-portrait-<%= index + 1 %>.webp?v=team" alt="" width="256" height="256" decoding="async"></span>
       <% } %>
     </div>
     <div class="contact-hero-copy">

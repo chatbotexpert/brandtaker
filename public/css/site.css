@@ -266,10 +266,10 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
 .contact-hero-copy h1 { font-size: clamp(60px, 7.1vw, 102px); }
 .contact-hero-copy em { display: block; color: #ffc9b5; }
 .contact-hero-copy p { max-width: 41ch; margin: 16px auto 24px; color: #f3e8f4; font-size: clamp(15px, 1.55vw, 19px); line-height: 1.65; }
-.contact-portraits { position: relative; display: flex; justify-content: center; align-items: center; gap: 6px; width: 100%; height: clamp(82px, 13vw, 130px); pointer-events: none; }
-.contact-portrait { display: block; flex: none; width: min(96px, calc((100% - 30px) / 6)); aspect-ratio: 1; overflow: hidden; border: 2px solid rgb(255 250 248 / .68); border-radius: 50%; background: #7a5b82; box-shadow: 0 5px 14px rgb(19 10 27 / .22); }
+.contact-portraits { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: min(100%, 560px); margin-inline: auto; pointer-events: none; }
+.contact-portrait { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border: 2px solid rgb(255 250 248 / .68); border-radius: 50%; background: #7a5b82; box-shadow: 0 5px 14px rgb(19 10 27 / .22); }
 .contact-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.contact-portrait:nth-child(n+7), .contact-motion-toggle { display: none; }
+.contact-motion-toggle { display: none; }
 
 @keyframes contact-portrait-loop {
   from { offset-distance: 0%; }
@@ -552,7 +552,6 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
   .home-case .project-image { min-height: 0; aspect-ratio: 1.5; }
   .contact-hero { align-content: center; gap: 10px; min-height: 0; padding: 23px 16px 34px; }
   .contact-hero .breadcrumb { position: static; justify-self: center; }
-  .contact-portraits { justify-self: center; width: min(100%, 500px); height: clamp(82px, 18vw, 124px); }
   .contact-hero-copy { width: min(100%, 590px); }
   .contact-hero-copy h1 { font-size: clamp(43px, 9.2vw, 69px); }
   .contact-hero-copy p { margin-block: 14px 20px; }
@@ -621,8 +620,7 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
     --orbit-y: 85%;
     --orbit-center: 102%;
     --portrait-size: clamp(92px, 10%, 130px);
-    --portrait-count: 18;
-    --portrait-interval: 2.4s;
+    --portrait-rotation-duration: 43.2s;
     min-height: clamp(695px, 58vw, 742px);
     padding-block: 190px 46px;
   }
@@ -630,16 +628,6 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
   .contact-hero .breadcrumb { position: absolute; top: 24px; left: clamp(16px, 3.6vw, 46px); }
   .contact-hero-copy h1 { font-size: clamp(58px, 6vw, 78px); }
   .contact-hero-copy p { max-width: 36ch; }
-  .contact-portraits { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 85%, transparent 100%); }
-  .contact-portrait {
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: var(--portrait-size);
-    offset-path: ellipse(var(--orbit-x) var(--orbit-y) at 50% var(--orbit-center));
-    offset-distance: calc(55% + var(--portrait-index) * 8%);
-    offset-rotate: auto;
-  }
-
   @media (max-width: 900px) {
     .contact-hero { --orbit-x: 41%; --portrait-size: clamp(42px, 12%, 91px); min-height: clamp(545px, 85vw, 655px); padding-block: 156px 40px; }
     .contact-hero-copy { width: min(69%, 430px); }
@@ -660,10 +648,15 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .contact-hero:has(.contact-motion-toggle:not([hidden])) .contact-portraits { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 85%, transparent 100%); }
     .contact-hero:has(.contact-motion-toggle:not([hidden])) .contact-portrait {
-      display: block;
-      animation: contact-portrait-loop calc(var(--portrait-count) * var(--portrait-interval)) linear infinite;
-      animation-delay: calc((-1 * var(--portrait-index) - .5) * var(--portrait-interval));
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: var(--portrait-size);
+      offset-path: ellipse(var(--orbit-x) var(--orbit-y) at 50% var(--orbit-center));
+      offset-rotate: auto;
+      animation: contact-portrait-loop var(--portrait-rotation-duration) linear infinite;
+      animation-delay: calc((-1 * var(--portrait-index) - .5) * var(--portrait-rotation-duration) / var(--portrait-count));
     }
     .contact-hero:has(.contact-motion-toggle[aria-pressed="true"]) .contact-portrait { animation-play-state: paused; }
     .contact-motion-toggle:not([hidden]) { position: absolute; z-index: 2; top: 12px; right: clamp(12px, 3vw, 40px); display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgb(255 250 248 / .35); border-radius: 50%; background: rgb(255 250 248 / .08); color: var(--white); cursor: pointer; }
@@ -677,6 +670,7 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+  .contact-hero { padding-block: 60px 45px; }
   :is(.amazon-services .faq-list details, .roadmap-detail, .process-faq details, .contact-faq details)::details-content { transition: none; }
   .reveal.reveal-ready { opacity: 1; transform: none; }
 }
