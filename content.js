@@ -214,22 +214,20 @@ const agencyComparison = [
   { label: 'Account Ownership', typical: 'Access and ownership arrangements depend on the provider.', brandtaker: 'You retain ownership and approve the access our team needs.' }
 ];
 
-// Portrait filenames use this order. Profile links are from HashTurn's team page.
+// Each entry starts with its portrait file number. Links are from HashTurn's team page.
 const contactPortraits = [
-  ['Iqra Ahsan', 'https://www.linkedin.com/in/iqra-ahsan-dev'],
-  ['Maaz Ahmad', 'https://www.linkedin.com/in/maaz-ahmad-devs/'],
-  ['Zeeshan Bilal', 'https://www.linkedin.com/in/billalzeeshaan/'],
-  ['M. Zaid Nehal', 'https://www.linkedin.com/in/muhammad-zaid-nehal-ab0b3b223/'],
-  ['Rehana Ghaffar', 'https://www.linkedin.com/in/rehana-ghaffar-1703371b6'],
-  ['Aqsa Wazeer', 'https://www.linkedin.com/in/aqsa-wazeer-a899b6417'],
-  ['Muhammad Irfan', 'https://www.linkedin.com/in/irfan-khan1074/'],
-  ['Qazi Zubair', 'https://www.linkedin.com/in/qazi-zubair-928b4b243/'],
-  ['M. Awais Anwar', 'https://www.linkedin.com/in/awais-anwar-6b3b5521b/'],
-  ['Habibullah', 'https://www.linkedin.com/in/habibullah-rashid'],
-  ['Zohaib Rashid', 'https://www.linkedin.com/in/zohaibforai/'],
-  ['Hasnain Ahmad', 'https://www.linkedin.com/in/hasnain-ahmad-pcb'],
-  ['Muhammad Abubakar', 'https://www.linkedin.com/in/muhammadabubakarmughal/'],
-  ['M. Hassaan Sikandar', 'https://www.linkedin.com/in/hassaan-sikandar-ab43923ba/']
+  [1, 'Iqra Ahsan', 'https://www.linkedin.com/in/iqra-ahsan-dev'],
+  [2, 'Maaz Ahmad', 'https://www.linkedin.com/in/maaz-ahmad-devs/'],
+  [3, 'Zeeshan Bilal', 'https://www.linkedin.com/in/billalzeeshaan/'],
+  [4, 'M. Zaid Nehal', 'https://www.linkedin.com/in/muhammad-zaid-nehal-ab0b3b223/'],
+  [5, 'Rehana Ghaffar', 'https://www.linkedin.com/in/rehana-ghaffar-1703371b6'],
+  [6, 'Aqsa Wazeer', 'https://www.linkedin.com/in/aqsa-wazeer-a899b6417'],
+  [7, 'Muhammad Irfan', 'https://www.linkedin.com/in/irfan-khan1074/'],
+  [10, 'Habibullah', 'https://www.linkedin.com/in/habibullah-rashid'],
+  [11, 'Zohaib Rashid', 'https://www.linkedin.com/in/zohaibforai/'],
+  [12, 'Hasnain Ahmad', 'https://www.linkedin.com/in/hasnain-ahmad-pcb'],
+  [13, 'Muhammad Abubakar', 'https://www.linkedin.com/in/muhammadabubakarmughal/'],
+  [14, 'M. Hassaan Sikandar', 'https://www.linkedin.com/in/hassaan-sikandar-ab43923ba/']
 ];
 
 const contactSteps = [

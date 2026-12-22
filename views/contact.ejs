@@ -9,9 +9,9 @@
       </svg>
     </button>
     <nav class="contact-portraits" style="--portrait-count: <%= contactPortraits.length %>" aria-label="Team on LinkedIn">
-      <% contactPortraits.forEach(([name, linkedIn], index) => { %>
+      <% contactPortraits.forEach(([portraitNumber, name, linkedIn], index) => { %>
         <a class="contact-portrait" style="--portrait-index: <%= index %>" href="<%= linkedIn %>" target="_blank" rel="noopener noreferrer" aria-label="<%= name %> on LinkedIn (opens in a new tab)">
-          <img src="/images/contact-portrait-<%= index + 1 %>.webp?v=team" alt="" width="256" height="256" decoding="async">
+          <img src="/images/contact-portrait-<%= portraitNumber %>.webp?v=team" alt="" width="256" height="256" decoding="async">
         </a>
       <% }); %>
     </nav>
