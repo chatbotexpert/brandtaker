@@ -34,7 +34,7 @@
       <% if (calendlyUrl) { %>
         <div class="contact-booking">
           <p>Pick a time for a free 30-minute strategy call.</p>
-          <a class="button button-dark" href="<%= calendlyUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Book on Calendly (opens in a new tab)"><%- include('partials/button-content', { label: 'Book on Calendly' }) %></a>
+          <a class="button button-dark" href="#book-a-call"><%- include('partials/button-content', { label: 'Book a strategy call', direction: 'down' }) %></a>
         </div>
       <% } %>
     </div>
@@ -105,6 +105,19 @@
       <% } %>
     </div>
   </section>
+
+  <% if (calendlyUrl) { %>
+    <section class="wrap section-space" id="book-a-call" aria-labelledby="contact-calendar-title" tabindex="-1">
+      <div class="section-heading contact-calendar-heading">
+        <div>
+          <h2 id="contact-calendar-title">Book a <em>strategy call.</em></h2>
+          <p>Choose an available time for a free 30-minute meeting.</p>
+        </div>
+        <a class="button button-outline" href="<%= calendlyUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Open in Calendly (opens in a new tab)"><%- include('partials/button-content', { label: 'Open in Calendly' }) %></a>
+      </div>
+      <iframe class="contact-calendar" src="<%= calendlyUrl %>" title="Book a 30-minute BrandTaker strategy call on Calendly" loading="lazy"></iframe>
+    </section>
+  <% } %>
 
   <section class="wrap section-space" aria-labelledby="contact-next-title">
     <div class="section-heading reveal"><h2 id="contact-next-title">What happens <em>next.</em></h2></div>

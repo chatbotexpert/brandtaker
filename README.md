@@ -53,7 +53,7 @@ After connecting storage and email, submit a labeled test through the live form,
 
 ## Calendly bookings
 
-Set `CALENDLY_URL` to the public scheduling link for BrandTaker's strategy call in the Vercel Production environment and redeploy. The Contact page displays a separate booking button when that URL is configured. Calendly manages availability and bookings on its scheduling page.
+Set `CALENDLY_URL` to the public scheduling link for BrandTaker's strategy call in the Vercel Production environment and redeploy. The Contact page embeds the booking calendar and provides a direct link to Calendly when the URL is configured. Calendly manages availability and bookings.
 
 ## Sitemap and robots.txt
 
