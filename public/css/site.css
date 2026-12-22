@@ -228,6 +228,17 @@ h1 em, h2 em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400;
 .amazon-engagements .engagement-fit { margin-block: 16px; }
 .engagement-fit strong { display: block; color: var(--ink); }
 .amazon-engagements .engagement-fee { margin-top: auto; padding-top: 14px; border-top: 1px solid rgb(92 87 83 / .25); color: var(--ink); font-size: 14px; font-weight: 800; }
+.pricing-hero { padding: clamp(26px, 5.5vw, 76px); border: 1px solid var(--line); border-radius: var(--radius); background: radial-gradient(ellipse at 100% 100%, var(--peach), transparent 65%), radial-gradient(ellipse at 80% 0%, var(--lilac), transparent 65%), var(--white); }
+.pricing-hero h1 { max-width: 12ch; font-size: clamp(46px, 7vw, 92px); }
+.pricing-hero .hero-summary { margin-block: 20px 0; }
+.pricing-plans { margin-top: clamp(36px, 5vw, 70px); }
+.pricing-plan .pricing-billing { margin-bottom: 10px; color: var(--ink); font-size: 13px; font-weight: 800; }
+.pricing-plan .pricing-rate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; margin-top: 15px; color: var(--ink); font-size: 14px; }
+.pricing-rate strong { font-size: clamp(36px, 4.2vw, 59px); letter-spacing: -.055em; line-height: 1.08; }
+.pricing-plan .pricing-fit { margin-top: 10px; }
+.pricing-includes { display: grid; gap: 10px; margin: 20px 0; padding: 17px 0 0 18px; border-top: 1px solid rgb(92 87 83 / .25); font-size: 14px; line-height: 1.5; }
+.pricing-includes li::marker { color: #b93620; }
+.pricing-plan .button { align-self: flex-start; margin-top: auto; }
 .services-faq { display: grid; grid-template-columns: .72fr 1fr; gap: clamp(22px, 5vw, 70px); }
 .faq-list { display: grid; gap: 10px; }
 .faq-list details { border: 1px solid var(--line); border-radius: 14px; background: var(--white); }

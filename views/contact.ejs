@@ -83,6 +83,16 @@
               </select>
               <% if (errors.service) { %><span id="service-error" class="form-error"><%= errors.service %></span><% } %>
             </div>
+            <% if (fields.package || errors.package) { %>
+              <div class="form-field full-field">
+                <label for="package">Package</label>
+                <select id="package" name="package" <%- errors.package ? 'aria-invalid="true" aria-describedby="package-error"' : '' %>>
+                  <option value="">Not sure yet</option>
+                  <% engagements.forEach((plan) => { %><option value="<%= plan.slug %>" <%= fields.package === plan.slug ? 'selected' : '' %>><%= plan.title %></option><% }); %>
+                </select>
+                <% if (errors.package) { %><span id="package-error" class="form-error"><%= errors.package %></span><% } %>
+              </div>
+            <% } %>
             <div class="form-field full-field">
               <label for="message">Project details</label>
               <textarea id="message" name="message" rows="5" maxlength="3000" required <%- errors.message ? 'aria-invalid="true" aria-describedby="message-error"' : '' %>><%= fields.message || '' %></textarea>

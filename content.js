@@ -57,22 +57,28 @@ const services = [
 
 const engagements = [
   {
-    title: 'Full Management', heading: 'The growth partner',
+    slug: 'full-management', title: 'Full Management', heading: 'The growth partner',
     summary: 'A dedicated team runs your Amazon account, from campaigns and listings to catalog and operations. You get one point of contact and weekly reporting against an agreed profit target.',
     fit: 'Brands that want one team to own day-to-day Amazon work.',
-    fee: 'Flat monthly fee · most popular'
+    fee: 'Flat monthly fee',
+    startingPrice: 1500, interval: 'month',
+    includes: ['Dedicated account lead and weekly profit reporting', 'Amazon PPC management and budget planning', 'Listing SEO, A+ Content, and storefront planning', 'Catalog health, FBA inventory, and replenishment support']
   },
   {
-    title: 'Advertising Only', heading: 'The ad engine',
+    slug: 'advertising-only', title: 'Advertising Only', heading: 'The ad engine',
     summary: 'We manage campaign planning, bids, budgets, and reporting against a shared profit goal. Your team keeps control of listings, creative, catalog, and inventory.',
     fit: 'Teams with an in-house operation that need a dedicated PPC specialist.',
-    fee: 'Flat monthly fee · tied to profit'
+    fee: 'Flat monthly fee',
+    startingPrice: 750, interval: 'month',
+    includes: ['Campaign audit and account structure', 'Sponsored Products, Brands, and Display management', 'Keyword, bid, and budget optimization', 'Weekly reporting on spend, TACoS, and performance']
   },
   {
-    title: 'Project & Advisory', heading: 'The specialist',
+    slug: 'project-advisory', title: 'Project & Advisory', heading: 'The specialist',
     summary: 'We agree on the scope and deliverables up front, whether you need a listing refresh, a Brand Store, or a launch and expansion plan.',
     fit: 'Brands with a defined project or a decision to make before investing.',
-    fee: 'Fixed project fee · retainer optional'
+    fee: 'Fixed project fee · retainer optional',
+    startingPrice: 500, interval: 'project',
+    includes: ['Defined scope, timeline, and deliverables', 'Choose from a listing refresh, Brand Store, or launch plan', 'Prioritized recommendations and implementation handoff', 'Optional follow-up advisory']
   }
 ];
 

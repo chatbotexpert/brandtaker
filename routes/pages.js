@@ -10,7 +10,7 @@ const { inquiryExists, saveSubmission, submissionsAvailable } = require('../subm
 const { notifyInquiry } = require('../inquiry-email');
 
 const router = Router();
-const limits = { name: 100, email: 254, company: 300, service: 80, message: 3000 };
+const limits = { name: 100, email: 254, company: 300, service: 80, package: 80, message: 3000 };
 
 router.get('/', (req, res) => {
   res.render('home', { title: 'Amazon Account Management', page: 'home', services, projects, processSteps, homeFaqs, testimonials });
@@ -24,6 +24,13 @@ router.get('/services/:slug', (req, res, next) => {
   const service = services.find(({ slug }) => slug === req.params.slug);
   if (!service) return next();
   return res.render('service', { title: service.title, page: 'services', service });
+});
+
+router.get('/pricing', (req, res) => {
+  res.render('pricing', {
+    title: 'Amazon Agency Pricing', page: 'pricing', engagements,
+    description: 'Compare BrandTaker’s Amazon account management, PPC, and project packages. See starting prices and request a quote.'
+  });
 });
 
 router.get('/case-studies', (req, res) => {
@@ -106,14 +113,15 @@ function renderContact(res, { fields = {}, errors = {}, sent = false, status = 2
     ['calendly.com', 'www.calendly.com'].includes(bookingUrl.hostname) &&
     bookingUrl.pathname !== '/' ? bookingUrl.href : '';
   return res.set('Cache-Control', 'no-store').status(status).render('contact', {
-    title: 'Contact', page: 'contact', services, contactPortraits, contactSteps, contactFaqs, fields, errors,
+    title: 'Contact', page: 'contact', services, engagements, contactPortraits, contactSteps, contactFaqs, fields, errors,
     sent: canSendInquiry && sent, canSendInquiry, calendlyUrl
   });
 }
 
 router.get('/contact', async (req, res) => {
   const service = services.find(({ slug }) => slug === req.query.service);
-  renderContact(res, { fields: { service: service?.slug }, sent: await inquiryExists(req.query.sent) });
+  const engagement = engagements.find(({ slug }) => slug === req.query.package);
+  renderContact(res, { fields: { service: service?.slug, package: engagement?.slug }, sent: await inquiryExists(req.query.sent) });
 });
 
 router.post('/contact', async (req, res) => {
@@ -133,6 +141,8 @@ router.post('/contact', async (req, res) => {
   if (!fields.message) errors.message = 'Tell us a little about your project.';
   const service = services.find(({ slug }) => slug === fields.service);
   if (fields.service && !service) errors.service = 'Choose a service from the list.';
+  const engagement = engagements.find(({ slug }) => slug === fields.package);
+  if (fields.package && !engagement) errors.package = 'Choose a package from the list.';
   if (body.contactCheck) errors.form = 'We couldn’t submit your inquiry. Refresh the page and try again.';
   if (Object.keys(errors).length) return renderContact(res, { fields, errors, status: 422 });
 
@@ -141,7 +151,8 @@ router.post('/contact', async (req, res) => {
     id,
     receivedAt: new Date().toISOString(),
     ...fields,
-    service: service?.title || ''
+    service: service?.title || '',
+    package: engagement?.title || ''
   };
   try {
     await saveSubmission('inquiries', id, inquiry);

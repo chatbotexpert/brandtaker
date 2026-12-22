@@ -22,6 +22,7 @@ async function notifyInquiry(inquiry) {
         `Work email: ${inquiry.email}`,
         `Company / brand URL: ${inquiry.company || 'Not provided'}`,
         `Service: ${inquiry.service || 'Not selected'}`,
+        ...(inquiry.package ? [`Package: ${inquiry.package}`] : []),
         '',
         inquiry.message,
         '',

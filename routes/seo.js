@@ -9,6 +9,7 @@ const pagePaths = [
   '/',
   '/services',
   ...services.map(({ slug }) => `/services/${encodeURIComponent(slug)}`),
+  '/pricing',
   '/case-studies',
   ...caseStudies.map(({ id }) => `/case-studies/${encodeURIComponent(id)}`),
   '/process',

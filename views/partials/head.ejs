@@ -22,9 +22,10 @@
         <a href="/services" <%- page === 'services' ? 'aria-current="page"' : '' %>>Services</a>
         <a href="/case-studies" <%- page === 'case-studies' ? 'aria-current="page"' : '' %>>Case Studies</a>
         <a href="/insights" <%- page === 'insights' ? 'aria-current="page"' : '' %>>Insights</a>
-        <details class="nav-dropdown" <%- ['about', 'process'].includes(page) ? 'data-current' : '' %>>
+        <details class="nav-dropdown" <%- ['about', 'process', 'pricing'].includes(page) ? 'data-current' : '' %>>
           <summary>Pages <span class="nav-chevron" aria-hidden="true"></span></summary>
           <div class="nav-dropdown-panel">
+            <a href="/pricing" <%- page === 'pricing' ? 'aria-current="page"' : '' %>>Pricing</a>
             <a href="/about" <%- page === 'about' ? 'aria-current="page"' : '' %>>About us</a>
             <a href="/process" <%- page === 'process' ? 'aria-current="page"' : '' %>>Our process</a>
             <a href="/#testimonials-title">Client experience</a>

@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+<main id="main" tabindex="-1">
+  <section class="wrap page-hero pricing-hero" aria-labelledby="pricing-title">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">BrandTaker</a><span aria-hidden="true">/</span><span aria-current="page">Pricing</span></nav>
+    <h1 id="pricing-title">Pricing for <em>Amazon growth.</em></h1>
+    <p class="hero-summary">Choose an ongoing account team, focused advertising support, or a one-off project. We agree on the scope and fee before work starts.</p>
+  </section>
+
+  <section class="wrap section-space pricing-plans" aria-labelledby="pricing-packages-title">
+    <div class="section-heading">
+      <h2 id="pricing-packages-title">Compare <em>packages.</em></h2>
+      <p>Starting prices are in USD. Your quote depends on catalog size, marketplaces, and the work included. Amazon ad spend is budgeted separately.</p>
+    </div>
+    <div class="service-grid amazon-engagements">
+      <% engagements.forEach((plan) => { %>
+        <article class="service-card pricing-plan reveal">
+          <p class="pricing-billing"><%= plan.fee %></p>
+          <h3><%= plan.title %></h3>
+          <p class="pricing-rate"><span>From</span><strong><%= plan.startingPrice.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }) %></strong><span>/ <%= plan.interval %></span></p>
+          <p class="pricing-fit"><%= plan.fit %></p>
+          <ul class="pricing-includes">
+            <% plan.includes.forEach((item) => { %><li><%= item %></li><% }); %>
+          </ul>
+          <a class="button <%= plan === engagements[0] ? 'button-dark' : 'button-outline' %>" href="/contact?package=<%= plan.slug %>#contact-form" aria-label="Get a quote for <%= plan.title %>">
+            <%- include('partials/button-content', { label: 'Get a quote' }) %>
+          </a>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="wrap section-space" aria-labelledby="pricing-cta-title">
+    <div class="cta-panel strategy-cta reveal">
+      <div>
+        <h2 id="pricing-cta-title">Not sure where <em>to start?</em></h2>
+        <p>Share your Amazon goals and current setup. We’ll help you decide what to tackle first.</p>
+      </div>
+      <a class="button button-dark" href="/contact"><%- include('partials/button-content', { label: 'Book a free strategy call' }) %></a>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
