@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('node:path');
 const pages = require('./routes/pages');
+const seo = require('./routes/seo');
 
 const app = express();
 app.disable('x-powered-by');
@@ -8,6 +9,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false, limit: '16kb', parameterLimit: 20 }));
+app.use(seo);
 app.use(pages);
 
 app.use((req, res) => {

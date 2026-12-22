@@ -51,6 +51,10 @@ The visitor’s work email is the Reply-To address. Vercel logs the inquiry refe
 
 After connecting storage and email, submit a labeled test through the live form, confirm it is saved in the private store, and check the destination inbox and Reply-To.
 
+## Sitemap and robots.txt
+
+The site serves `/sitemap.xml` and `/robots.txt`. The sitemap uses the same service, case study, and article data as the website. When the custom domain is ready, set `SITE_URL` to its full HTTPS URL in the Vercel Production environment and redeploy so the sitemap and robots.txt point to that domain.
+
 ## Vercel form storage
 
 In the Vercel project’s Storage tab, create or connect a **Private Blob** store to the Production environment and deploy again. The connection supplies `BLOB_STORE_ID` for Vercel authentication. The app can also use `BLOB_READ_WRITE_TOKEN` when set. The store receives JSON records under `inquiries/` and `newsletter/`.
