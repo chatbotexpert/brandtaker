@@ -120,8 +120,6 @@ router.post('/contact', async (req, res) => {
   if (!submissionsAvailable()) return renderContact(res, { status: 503 });
 
   const body = req.body || {};
-  if (body.websiteConfirm) return res.redirect(303, '/contact?sent=1#contact-success');
-
   const fields = {};
   const errors = {};
   for (const [key, limit] of Object.entries(limits)) {
@@ -135,6 +133,7 @@ router.post('/contact', async (req, res) => {
   if (!fields.message) errors.message = 'Tell us a little about your project.';
   const service = services.find(({ slug }) => slug === fields.service);
   if (fields.service && !service) errors.service = 'Choose a service from the list.';
+  if (body.contactCheck) errors.form = 'We couldn’t submit your inquiry. Refresh the page and try again.';
   if (Object.keys(errors).length) return renderContact(res, { fields, errors, status: 422 });
 
   const id = randomUUID();

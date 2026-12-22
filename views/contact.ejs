@@ -88,7 +88,7 @@
               <% if (errors.message) { %><span id="message-error" class="form-error"><%= errors.message %></span><% } %>
             </div>
           </div>
-          <div hidden><label>Leave this field empty<input name="websiteConfirm" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="contactCheck" value="">
           <button type="submit" class="button button-accent"><%- include('partials/button-content', { label: 'Send inquiry' }) %></button>
         </form>
       <% } %>
