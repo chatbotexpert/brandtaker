@@ -1,4 +1,4 @@
-const { link, mkdir, rename, unlink, writeFile } = require('node:fs/promises');
+const { access, link, mkdir, rename, unlink, writeFile } = require('node:fs/promises');
 const { randomUUID } = require('node:crypto');
 const path = require('node:path');
 const { head, put } = require('@vercel/blob');
@@ -14,6 +14,20 @@ function usesBlobStorage() {
 
 function submissionsAvailable() {
   return usesBlobStorage() || !process.env.VERCEL;
+}
+
+async function inquiryExists(id) {
+  if (typeof id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)) return false;
+  if (!submissionsAvailable()) return false;
+
+  const filename = `${id}.json`;
+  try {
+    if (usesBlobStorage()) await head(`inquiries/${filename}`);
+    else await access(path.join(directories.inquiries, filename));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function saveSubmission(collection, id, record) {
@@ -56,4 +70,4 @@ async function saveSubmission(collection, id, record) {
   }
 }
 
-module.exports = { saveSubmission, submissionsAvailable };
+module.exports = { inquiryExists, saveSubmission, submissionsAvailable };

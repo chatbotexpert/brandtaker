@@ -6,7 +6,7 @@ const {
 } = require('../content');
 const { caseCategories, caseStudies, caseTotals, spotlight, spotlightRows } = require('../case-studies');
 const { articles, categories: insightCategories } = require('../insights');
-const { saveSubmission, submissionsAvailable } = require('../submission-store');
+const { inquiryExists, saveSubmission, submissionsAvailable } = require('../submission-store');
 const { notifyInquiry } = require('../inquiry-email');
 
 const router = Router();
@@ -111,9 +111,9 @@ function renderContact(res, { fields = {}, errors = {}, sent = false, status = 2
   });
 }
 
-router.get('/contact', (req, res) => {
+router.get('/contact', async (req, res) => {
   const service = services.find(({ slug }) => slug === req.query.service);
-  renderContact(res, { fields: { service: service?.slug }, sent: req.query.sent === '1' });
+  renderContact(res, { fields: { service: service?.slug }, sent: await inquiryExists(req.query.sent) });
 });
 
 router.post('/contact', async (req, res) => {
@@ -151,12 +151,13 @@ router.post('/contact', async (req, res) => {
   }
 
   try {
-    await notifyInquiry(inquiry);
+    const emailId = await notifyInquiry(inquiry);
+    if (emailId) console.info('Inquiry email accepted by Resend:', id, emailId);
   } catch (error) {
     console.error('Inquiry saved but email notification failed:', id, error.message);
   }
 
-  return res.redirect(303, '/contact?sent=1#contact-success');
+  return res.redirect(303, `/contact?sent=${id}#contact-success`);
 });
 
 module.exports = router;

@@ -46,6 +46,7 @@
           <h2>Message received</h2>
           <p>Thanks for reaching out. We’ll review your inquiry and reply to the work email you provided within one business day.</p>
           <a class="button button-dark" href="/process"><%- include('partials/button-content', { label: 'Explore our process' }) %></a>
+          <a class="button button-outline" href="/contact#contact-form"><%- include('partials/button-content', { label: 'Send another inquiry' }) %></a>
         </div>
       <% } else if (!canSendInquiry) { %>
         <div class="form-success">

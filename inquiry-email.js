@@ -32,6 +32,9 @@ async function notifyInquiry(inquiry) {
   });
 
   if (!response.ok) throw new Error(`Email provider returned HTTP ${response.status}`);
+  const result = await response.json();
+  if (typeof result.id !== 'string' || !result.id) throw new Error('Email provider did not return a delivery ID');
+  return result.id;
 }
 
 module.exports = { notifyInquiry };
