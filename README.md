@@ -51,6 +51,10 @@ The visitor’s work email is the Reply-To address. Vercel logs the inquiry refe
 
 After connecting storage and email, submit a labeled test through the live form, confirm it is saved in the private store, and check the destination inbox and Reply-To.
 
+## Calendly bookings
+
+Set `CALENDLY_URL` to the public scheduling link for BrandTaker's strategy call in the Vercel Production environment and redeploy. The Contact page displays a separate booking button when that URL is configured. Calendly manages availability and bookings on its scheduling page.
+
 ## Sitemap and robots.txt
 
 The site serves `/sitemap.xml` and `/robots.txt`. The sitemap uses the same service, case study, and article data as the website. When the custom domain is ready, set `SITE_URL` to its full HTTPS URL in the Vercel Production environment and redeploy so the sitemap and robots.txt point to that domain.

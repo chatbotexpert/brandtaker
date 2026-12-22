@@ -101,9 +101,13 @@ router.post('/insights/subscribe', async (req, res) => {
 
 function renderContact(res, { fields = {}, errors = {}, sent = false, status = 200 } = {}) {
   const canSendInquiry = submissionsAvailable();
+  const bookingUrl = URL.canParse(process.env.CALENDLY_URL ?? '') ? new URL(process.env.CALENDLY_URL) : null;
+  const calendlyUrl = bookingUrl?.protocol === 'https:' &&
+    ['calendly.com', 'www.calendly.com'].includes(bookingUrl.hostname) &&
+    bookingUrl.pathname !== '/' ? bookingUrl.href : '';
   return res.set('Cache-Control', 'no-store').status(status).render('contact', {
     title: 'Contact', page: 'contact', services, contactPortraits, contactSteps, contactFaqs, fields, errors,
-    sent: canSendInquiry && sent, canSendInquiry
+    sent: canSendInquiry && sent, canSendInquiry, calendlyUrl
   });
 }
 

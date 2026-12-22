@@ -31,6 +31,12 @@
         <div><dt>Availability</dt><dd>Global Amazon Marketplaces — US, UK, EU, UAE, CA</dd></div>
       </dl>
       <p class="contact-trust">No hard pitch—just an honest audit of your biggest profit opportunities.</p>
+      <% if (calendlyUrl) { %>
+        <div class="contact-booking">
+          <p>Pick a time for a free 30-minute strategy call.</p>
+          <a class="button button-dark" href="<%= calendlyUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Book on Calendly (opens in a new tab)"><%- include('partials/button-content', { label: 'Book on Calendly' }) %></a>
+        </div>
+      <% } %>
     </div>
 
     <div id="contact-form" class="form-panel contact-panel<%= sent || !canSendInquiry ? ' contact-panel-sent' : '' %>" tabindex="-1">

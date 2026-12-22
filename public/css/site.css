@@ -287,6 +287,8 @@ details[open] > summary .faq-toggle::after { transform: translate(-50%, -50%); }
 .contact-details a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .contact-details a:hover { color: #b93620; }
 .contact-details .link-arrow { margin-inline-start: 3px; }
+.contact-booking { display: grid; justify-items: start; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgb(92 87 83 / .24); }
+.contact-booking p { color: var(--muted); font-size: 14px; line-height: 1.5; }
 .contact-trust { margin-top: 16px; font-size: 14px; font-weight: 700; line-height: 1.55; }
 .contact-panel { min-width: 0; animation: enter .75s .08s both; }
 .contact-panel-sent { display: grid; align-content: center; min-height: 280px; }
