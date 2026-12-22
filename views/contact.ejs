@@ -54,7 +54,7 @@
           <a class="button button-accent" href="mailto:hello@brandtaker.com?subject=Amazon%20strategy%20call"><%- include('partials/button-content', { label: 'Email BrandTaker' }) %></a>
         </div>
       <% } else { %>
-        <form action="/contact#contact-form" method="post" aria-labelledby="contact-form-title">
+        <form action="/contact#contact-form" method="post" aria-labelledby="contact-form-title" novalidate>
           <h2 id="contact-form-title">Tell us about your project</h2>
           <p class="form-note">Name, work email, and project details are required.</p>
           <% if (Object.keys(errors).length) { %><p class="form-error notice" role="alert"><%= errors.form || 'Check the highlighted fields and try again.' %></p><% } %>
@@ -66,7 +66,7 @@
             </div>
             <div class="form-field">
               <label for="email">Work email</label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter an address such as name@example.com." required value="<%= fields.email || '' %>" <%- errors.email ? 'aria-invalid="true" aria-describedby="email-error"' : '' %>>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="<%= fields.email || '' %>" <%- errors.email ? 'aria-invalid="true" aria-describedby="email-error"' : '' %>>
               <% if (errors.email) { %><span id="email-error" class="form-error"><%= errors.email %></span><% } %>
             </div>
             <div class="form-field">
